@@ -1,0 +1,486 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MEVEST｜自己投資管理</title>
+<style>
+:root{--bg:#F8F9FC;--card:#fff;--tx:#172033;--sub:#6B7385;--ln:#E9ECF2;--pri:#5B5FEF;--soft:#EEF0FE;--mint:#E3F6F1;--ok:#13795B;--bad:#C0392B;--r:16px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1424;--card:#171E33;--tx:#EDF0F8;--sub:#9AA3B8;--ln:#262E47;--soft:#222A52;--mint:#16342F;--pri:#8A8EFF;--ok:#4CC9A0;--bad:#FF8A7A}}
+:root[data-theme="dark"]{--bg:#0F1424;--card:#171E33;--tx:#EDF0F8;--sub:#9AA3B8;--ln:#262E47;--soft:#222A52;--mint:#16342F;--pri:#8A8EFF;--ok:#4CC9A0;--bad:#FF8A7A}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 -apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;padding:12px 16px 150px}
+h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 12px}h3{font-size:15px;margin:0}
+.sub{color:var(--sub);font-size:13px}.big{font-size:28px;font-weight:700;letter-spacing:-.5px;line-height:1.3}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:18px;margin-bottom:14px;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g2 .card{margin:0}
+.lab{display:flex;gap:6px;align-items:center;font-size:12px;font-weight:600;color:var(--sub)}
+.lab.t{color:var(--pri)}.lab.m{color:var(--ok)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--ln);background:var(--card);cursor:pointer;font-weight:600;transition:.15s}
+.btn:hover{border-color:var(--pri)}.btn:active{transform:scale(.97)}
+.btn.p{background:var(--pri);border-color:var(--pri);color:#fff}.btn.d{color:var(--bad)}.btn.s{min-height:36px;padding:0 12px;font-size:13px}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--bg)}
+textarea{min-height:80px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:var(--bad);font-size:12px;min-height:0;margin-top:4px}
+.bar{height:8px;background:var(--soft);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri);border-radius:8px;transition:width .5s}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--soft);color:var(--pri);white-space:nowrap}
+.chip.demo{background:#FFF3D6;color:#8A5A00}
+.row{display:flex;width:100%;gap:12px;justify-content:space-between;align-items:center;text-align:left;padding:12px 0;border:0;border-top:1px solid var(--ln);background:none;cursor:pointer}
+.row:first-of-type{border-top:0}.row>div:first-child{min-width:0}.row b{display:block;overflow-wrap:anywhere}.row .r{text-align:right;white-space:nowrap;font-size:13px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;flex-wrap:wrap}
+.chips button{min-height:36px;padding:0 14px;border-radius:20px;border:1px solid var(--ln);background:var(--card);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--pri);color:#fff;border-color:var(--pri)}
+.vb{display:flex;align-items:flex-end;gap:6px;height:130px}.col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:10px;color:var(--sub)}
+.col i{display:block;width:100%;max-width:34px;background:var(--pri);border-radius:6px 6px 0 0;min-height:2px}
+.hb{display:grid;grid-template-columns:110px 1fr auto;gap:8px;align-items:center;font-size:13px;margin:8px 0}.hb span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.banner{background:var(--soft);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:13px}
+.bnav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.bnav button,.side button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;border:0;background:none;color:var(--sub);font-size:11px;font-weight:600;cursor:pointer;min-height:56px}
+.bnav button[aria-current=page],.side button[aria-current=page]{color:var(--pri)}
+.fab{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:6;box-shadow:0 6px 18px rgba(91,95,239,.35)}
+.side{display:none}.bnav button{font-size:10.5px;min-width:0}
+.ov{position:fixed;inset:0;background:rgba(10,15,30,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.md{background:var(--card);border-radius:var(--r);padding:20px;max-width:440px;width:100%;max-height:85vh;overflow:auto}
+#toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:30px;font-size:13px;z-index:30;opacity:0;pointer-events:none;transition:.25s}
+#toast.on{opacity:1}
+body{font-variant-numeric:tabular-nums}
+.big,.hb,.row .r,.col,.hb span,input,select,textarea{font-variant-numeric:tabular-nums}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.logo-m{display:inline-flex;width:26px;height:26px;border-radius:7px;background:var(--pri);align-items:center;justify-content:center;flex:none}
+.logo-t{font-weight:800;letter-spacing:.14em;font-size:15px;color:var(--tx)}
+.side .logo-t{color:var(--tx)}
+#utoast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 10px 8px 18px;border-radius:30px;font-size:13px;z-index:31;opacity:0;pointer-events:none;transition:.25s;display:flex;align-items:center;gap:10px;max-width:92vw}
+#utoast.on{opacity:1;pointer-events:auto}
+#utoast button{min-height:32px;padding:0 12px;border-radius:20px;border:0;background:var(--pri);color:#fff;font-weight:700;cursor:pointer;flex:none}
+.pf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--ln)}
+.pf:first-of-type{border-top:0}
+.pfbar{height:8px;background:var(--soft);border-radius:8px;overflow:hidden;margin-top:4px}
+.pfbar i{display:block;height:100%;border-radius:8px}
+.pfbar.plan i{background:repeating-linear-gradient(45deg,var(--pri),var(--pri) 4px,transparent 4px,transparent 8px);opacity:.55}
+@media(min-width:900px){.bnav{display:none}.side{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:200px;background:var(--card);border-right:1px solid var(--ln);padding:24px 12px;gap:4px}
+.side button{flex:none;flex-direction:row;gap:10px;font-size:14px;padding:0 14px;border-radius:12px;justify-content:flex-start;min-height:44px}.side button[aria-current=page]{background:var(--soft)}
+.side h4{margin:0 0 18px 14px;font-size:16px;color:var(--pri)}main{margin-left:200px;max-width:none;padding:32px 40px 60px}main>*{max-width:900px}.fab{bottom:24px;right:32px}.grid.d2{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<nav class="side" aria-label="メイン"></nav><main id="app"></main>
+<nav class="bnav" aria-label="メイン"></nav><div id="modal"></div><div id="toast" role="status"></div><div id="utoast" role="status"></div>
+<script>
+const KEY='growthlog.v1';
+const CATS=['知識・思考','キャリア・スキル','健康・コンディション','人間関係・コミュニケーション','生活の質・メンタル','経験・創造性','その他'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const yen=n=>'¥'+Math.round(n).toLocaleString('ja-JP');
+const fm=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h&&r?h+'時間'+r+'分':h?h+'時間':r+'分'};
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const TODAY=()=>ymd(new Date());
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const wk=s=>{const d=pd(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return ymd(d)};
+const mk=(o=0)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+o);return ymd(d).slice(0,7)};
+const fd=s=>s.replace(/-/g,'/');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const sum=l=>l.reduce((o,r)=>({m:o.m+r.minutes,a:o.a+r.amount}),{m:0,a:0});
+const COL=['#5B5FEF','#7C83F5','#4CC9B0','#9B8CF2','#6BB6F2','#B9B7F7','#A4ABBA'];
+const IC={home:'M3 11l9-8 9 8M5 10v10h14V10',rec:'M12 5v14M5 12h14',inv:'M4 20V10M10 20V4M16 20v-8M22 20H2',goal:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8z',plan:'M5 4h14v16H5zM9 9h6M9 13h6M9 17h3',clock:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',yen:'M6 4l6 8 6-8M6 13h12M6 17h12M12 12v8'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+const logoH=cls=>`<span class="logo-m" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="4.5" height="8" rx="1" fill="#fff"/><rect x="9.75" y="9" width="4.5" height="12" rx="1" fill="#fff"/><rect x="16.5" y="4" width="4.5" height="17" rx="1" fill="#fff"/></svg></span><span class="logo-t">MEVEST</span>`;
+const NAV=[['home','HOME'],['rec','RECORD'],['inv','INVESTMENT'],['plan','PLAN'],['pro','PREMIUM']];
+
+/* ---- data layer ---- */
+function seed(){const t=TODAY(),R=[[0,'英単語アプリ','知識・思考',40,0,'dg1','毎日続けられた'],[1,'TOEIC問題演習','知識・思考',90,0,'dg1','正答率が上がった'],[3,'ランニング','健康・コンディション',45,0,'','5km完走'],[5,'技術書を読む','キャリア・スキル',120,3200,'','設計の考え方を学んだ'],[9,'オンライン英会話','知識・思考',25,1500,'dg1',''],[12,'ヨガ教室','健康・コンディション',60,2200,'',''],[20,'プログラミング講座','キャリア・スキル',150,9800,'',''],[28,'読書','知識・思考',60,1600,'',''],[33,'TOEIC問題演習','知識・思考',80,0,'dg1',''],[40,'セミナー参加','人間関係・コミュニケーション',120,5000,'',''],[47,'ジム','健康・コンディション',70,3000,'',''],[60,'陶芸体験','経験・創造性',150,4500,'','']];
+ const n=new Date().toISOString();
+ return{v:1,records:R.map(x=>({id:'d'+uid(),activityName:x[1],category:x[2],minutes:x[3],amount:x[4],purpose:'',goalId:x[5],date:addD(t,-x[0]),result:x[6],createdAt:n,updatedAt:n,demo:true})),
+ goals:[{id:'dg1',title:'TOEIC 800点(サンプル)',description:'',category:'知識・思考',currentState:'650点',targetState:'800点',deadline:addD(t,90),weeklyAvailableMinutes:300,monthlyBudget:5000,status:'進行中',unit:'点',cur:650,target:800,createdAt:n,updatedAt:n,demo:true}],plans:[],metrics:[{id:'dm1',name:'TOEICスコア(サンプル)',unit:'点',dir:'up',link:'g:dg1',createdAt:n,updatedAt:n,demo:true}],outcomes:[[-56,600,'初回受験'],[-30,630,'模試'],[-5,655,'模試']].map(x=>({id:'do'+uid(),metricId:'dm1',value:x[1],date:addD(t,x[0]),note:x[2],createdAt:n,demo:true}))}}
+function load(){let raw=null;try{raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);if(d&&d.v===1&&Array.isArray(d.records))return d}}catch(e){if(raw){try{localStorage.setItem(KEY+'.bak',raw)}catch(_){}}}return seed()}
+let S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('保存に失敗しました。ブラウザの保存設定を確認してください');return false}}
+const hasDemo=()=>S.records.some(r=>r.demo)||S.goals.some(g=>g.demo)||(S.metrics||[]).some(m=>m.demo);
+let V={view:'home',edit:null,period:'month',q:'',cat:'',sort:'new',ge:null,pw:'this'};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
+function ask(msg,ok,cb,danger){$('#modal').innerHTML=`<div class="ov"><div class="md" role="dialog" aria-modal="true"><p>${esc(msg)}</p><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn" data-a="mno">キャンセル</button><button class="btn ${danger?'d':'p'}" data-a="mok">${ok}</button></div></div></div>`;ask.cb=cb;$('[data-a=mno]').focus()}
+const closeM=()=>{$('#modal').innerHTML='';const s=$('#f-cat');if(s&&s.value==='__new')s.value=V.pc||CATS[0]};
+
+/* ---- helpers ---- */
+const inP=(r,p)=>{const t=TODAY(),m=r.date.slice(0,7);return p==='week'?r.date>=wk(t)&&r.date<=addD(wk(t),6):p==='month'?m===mk():p==='3m'?m>=mk(-2)&&m<=mk():p==='year'?r.date.slice(0,4)===t.slice(0,4):true};
+const PN={week:'今週',month:'今月',['3m']:'過去3か月',year:'今年',all:'全期間'};
+const sorted=l=>[...l].sort((a,b)=>b.date.localeCompare(a.date)||b.createdAt.localeCompare(a.createdAt));
+const catBy=l=>CATS.map((c,i)=>({c,i,...sum(l.filter(r=>r.category===c))})).filter(x=>x.m||x.a);
+const cmp=(c,p,has,f)=>!has?'記録を続けると比較できます':c===p?'先月と同じ':'先月より '+(c>p?'+':'−')+f(Math.abs(c-p));
+const rowH=r=>`<button class="row" data-a="edit" data-id="${r.id}"><div><b>${esc(r.activityName)}${r.demo?' <span class="chip demo">サンプル</span>':''}</b><span class="sub">${fd(r.date)}・${esc(r.category)}${r.result?'・'+esc(r.result):''}</span></div><div class="r">${fm(r.minutes)}<br>${yen(r.amount)}</div></button>`;
+const hb=(items,f,mx)=>items.length?items.map(x=>`<div class="hb"><span>${esc(x.c)}</span><div class="bar"><i style="width:${mx?x.v/mx*100:0}%;background:${COL[x.i]}"></i></div><span>${f(x.v)}</span></div>`).join(''):'<p class="sub">データがありません</p>';
+function vb(list,key,f,sh){const ms={};list.forEach(r=>{const m=r.date.slice(0,7);ms[m]=(ms[m]||0)+r[key]});const k=Object.keys(ms).sort();if(!k.length)return'<p class="sub">この期間のデータがありません</p>';
+ const out=[];let c=k[0];const last=k[k.length-1];while(c<=last){out.push(c);const[y,m]=c.split('-').map(Number);c=m===12?(y+1)+'-01':y+'-'+String(m+1).padStart(2,'0')}
+ const s=out.slice(-12),mx=Math.max(...s.map(m=>ms[m]||0))||1;
+ return`<div class="vb" role="img" aria-label="月別推移">${s.map(m=>{const v=ms[m]||0;return`<div class="col" title="${m.replace('-','/')}：${f(v)}"><span>${sh(v)}</span><i style="height:${v/mx*88}%"></i><span>${+m.slice(5)}月</span></div>`}).join('')}</div>`}
+const shT=v=>v?(v/60).toFixed(1)+'h':'0',shY=v=>v>=10000?(v/10000).toFixed(1)+'万':v;
+const errS=(id)=>`<div class="err" id="e-${id}" role="alert"></div>`;
+const catOpts=sel=>CATS.map(c=>`<option ${c===sel?'selected':''}>${c}</option>`).join('');
+const demoBanner=()=>hasDemo()?`<div class="banner"><b>デモモード：</b>「サンプル」表示のデータは例です。あなたの実績や分析ではありません。<br><button class="btn s" style="margin-top:8px" data-a="real">実際に使い始める(サンプルを削除)</button></div>`:'';
+
+
+/* ---- MEVEST integrated additions: backup / CSV / portfolio / undo / AI basis ---- */
+let bk={pw:'',out:'',in:'',pw2:'',msg:'',err:''};
+function b64(u){var s='';for(var i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)}
+function unb64(t){var s=atob(t),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+async function dkey(pw,salt){var k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:150000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function enc(obj,pw){var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await dkey(pw,salt),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(JSON.stringify(obj)))),all=new Uint8Array(28+ct.length);all.set(salt,0);all.set(iv,16);all.set(ct,28);return 'INV1.'+b64(all)}
+async function dec(txt,pw){txt=txt.trim();if(txt.indexOf('INV1.')!==0)throw new Error('fmt');var all=unb64(txt.slice(5).replace(/\s/g,'')),k=await dkey(pw,all.slice(0,16)),pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:all.slice(16,28)},k,all.slice(28));return JSON.parse(new TextDecoder().decode(pt))}
+function dlFile(name,text,mime){const b=new Blob([text],{type:mime||'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+function backupCard(){return`<div style="border-top:1px solid var(--ln);margin-top:16px;padding-top:14px"><h3 style="margin-bottom:6px">パスワード付きバックアップ</h3><p class="sub" style="font-size:13px">記録・目標・計画・成果・AIプランなど、すべてのデータをパスワードで暗号化した文字列(バックアップ)にして保存できます。別の端末でもこの文字列とパスワードで復元できます。パスワードを忘れると復元できません。</p><p class="sub" style="font-size:12px">※バックアップ番号はありません。バックアップの文字列そのものが識別子を兼ねているため、番号の入力欄は設けていません。文字列とパスワードの2つをセットで保管してください。</p>
+<label for="b-pw">パスワード(6文字以上)</label><input type="password" id="b-pw" autocomplete="new-password" value="${esc(bk.pw)}"><button class="btn" data-a="bmake" style="margin-top:12px;width:100%">バックアップを作る</button>
+${bk.out?`<label for="b-out">バックアップの文字列</label><textarea id="b-out" readonly style="min-height:70px;font-size:12px">${esc(bk.out)}</textarea><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn s" data-a="bcopy">コピー</button><button class="btn s" data-a="bfile">ファイルに保存</button></div>`:''}
+<h3 style="margin-top:22px">復元する</h3><label for="b-in" style="margin-top:0">バックアップの文字列</label><textarea id="b-in" style="min-height:70px;font-size:12px" placeholder="INV1. で始まる文字列を貼り付け">${esc(bk.in)}</textarea><div style="margin-top:8px"><label for="b-file-in" class="btn s" style="display:inline-flex;align-items:center;cursor:pointer">ファイルから読み込む</label><input type="file" id="b-file-in" accept=".txt,text/plain" hidden></div><label for="b-pw2">パスワード</label><input type="password" id="b-pw2" autocomplete="current-password" value="${esc(bk.pw2)}"><button class="btn" data-a="brestore" style="margin-top:12px;width:100%">復元する</button>
+${bk.err?`<div class="banner" style="margin:12px 0 0" role="alert">${esc(bk.err)}</div>`:''}${bk.msg?`<div class="banner" style="margin:12px 0 0" role="status">${esc(bk.msg)}</div>`:''}</div>`}
+const csvCell=v=>{v=String(v??'');return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+function recordsCSV(){const head=['日付','活動名','カテゴリ','時間(分)','金額(円)','目的','成果・メモ','関連目標','種別','作成日時','更新日時'];const rows=[...S.records].sort((a,b)=>a.date.localeCompare(b.date)||String(a.createdAt||'').localeCompare(String(b.createdAt||''))).map(r=>{const g=S.goals.find(x=>x.id===r.goalId);return[r.date,r.activityName,r.category,r.minutes,r.amount,r.purpose||'',r.result||'',g?g.title:(r.goalId||''),r.demo?'サンプル':'実記録',r.createdAt||'',r.updatedAt||'']});return '\ufeff'+[head,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n')}
+let undoSnap=null,undoTt=null;
+const snapshot=()=>{try{return JSON.stringify(S)}catch(e){return null}};
+function hideUndo(){const t=$('#utoast');if(t){t.classList.remove('on');t.innerHTML=''}clearTimeout(undoTt)}
+function toastUndo(msg,snap){if(!snap){toast(msg);return}undoSnap=snap;const t=$('#utoast');if(!t){toast(msg);return}t.innerHTML=`<span>${esc(msg)}</span><button type="button" data-a="undo">元に戻す</button>`;t.classList.add('on');clearTimeout(undoTt);undoTt=setTimeout(()=>{hideUndo();undoSnap=null},6000)}
+const periodRange=p=>{const t=TODAY();if(p==='week'){const s=wk(t);return[s,addD(s,6)]}if(p==='month'){const s=mk()+'-01';return[s,addD(mk(1)+'-01',-1)]}if(p==='3m')return[mk(-2)+'-01',addD(mk(1)+'-01',-1)];if(p==='year')return[t.slice(0,4)+'-01-01',t.slice(0,4)+'-12-31'];return null};
+function portfolioCard(L){const tot=sum(L).m;let h=`<div class="card"><h2>ポートフォリオ(カテゴリ配分)</h2><div class="sub" style="font-size:12px;margin-bottom:6px">${PN[V.period]}の時間の配分です。1つのカテゴリに偏っていないかを確認できます。</div>`;
+ if(!tot)return h+'<p class="sub" style="margin:0">この期間の時間の記録がまだありません。</p></div>';
+ const rows=catBy(L).filter(x=>x.m>0).sort((a,b)=>b.m-a.m),rg=periodRange(V.period),plans=S.plans.filter(p=>p.categoryTargets&&(!rg||(p.weekStartDate<=rg[1]&&addD(p.weekStartDate,6)>=rg[0])));
+ const pm={};let ptot=0;plans.forEach(p=>Object.entries(p.categoryTargets).forEach(([c,v])=>{pm[c]=(pm[c]||0)+(v.m||0);ptot+=(v.m||0)}));
+ const hasPlan=ptot>0,top=rows[0],topPct=tot?top.m/tot*100:0;
+ h+=rows.map(x=>{const pct=x.m/tot*100,pp=hasPlan?(pm[x.c]||0)/ptot*100:null;return`<div class="pf"><span style="display:flex;gap:6px;align-items:center;font-size:13px;min-width:0"><i style="width:8px;height:8px;border-radius:50%;background:${COL[x.i]};flex:none"></i><span style="overflow-wrap:anywhere">${esc(x.c)}</span></span><span style="font-size:13px;white-space:nowrap"><b>${pct.toFixed(1)}%</b> <span class="sub">${fm(x.m)}</span></span><div style="grid-column:1/-1"><div class="pfbar"><i style="width:${pct}%;background:${COL[x.i]}"></i></div>${pp!==null?`<div class="pfbar plan" title="計画の配分"><i style="width:${pp}%"></i></div><div class="sub" style="font-size:11px;margin-top:2px">計画 ${pp.toFixed(1)}% ・ 実績 ${pct.toFixed(1)}% ・ 差 ${(pct-pp>=0?'+':'')+(pct-pp).toFixed(1)}pt</div>`:''}</div></div>`}).join('');
+ if(hasPlan){const extra=CATS.filter(c=>(pm[c]||0)>0&&!rows.some(x=>x.c===c));if(extra.length)h+=`<p class="sub" style="font-size:12px;margin:8px 0 0">計画だけあって実績がないカテゴリ:${extra.map(esc).join('、')}</p>`;h+=`<p class="sub" style="font-size:11px;margin:6px 0 0">斜線バーが計画の配分、実線バーが実績の配分です(対象:${plans.length}週分の計画)。</p>`}
+ else h+=`<p class="sub" style="font-size:12px;margin:8px 0 0">この期間の計画はまだありません。PLANでカテゴリ別の計画を立てると、ここで計画配分と実績配分を比べられます。</p>`;
+ h+=`<p style="font-size:13px;margin:10px 0 0">${topPct>=50?`偏りが目立ちます:「${esc(top.c)}」が全体の ${topPct.toFixed(1)}% を占めています。`:topPct>=35?`やや偏りがあります:最も大きい「${esc(top.c)}」が ${topPct.toFixed(1)}% です。`:`配分は分散しています(最大は「${esc(top.c)}」の ${topPct.toFixed(1)}%)。`}</p></div>`;return h}
+function aiBasis(){const R=S.records.filter(r=>!r.demo),from=addD(TODAY(),-56),rc=R.filter(r=>r.date>=from);return{from,to:TODAY(),total:R.length,period:rc.length,byCat:catBy(rc).map(x=>({c:x.c,m:x.m,a:x.a})),metrics:(S.metrics||[]).filter(m=>!m.demo).length,outcomes:(S.outcomes||[]).filter(o=>!o.demo).length,goals:S.goals.filter(g=>!g.demo&&g.status==='進行中').length,vision:!!(S.vision||'').trim(),prev:(S.aiPlans||[]).length}}
+function aiBasisCard(pl){const b=pl.basis||aiBasis(),stored=!!pl.basis;return`<div class="card"><h2>このプランの根拠</h2><p class="sub" style="font-size:12px;margin:0 0 8px">AIプランの作成時にAIへ送信したデータの要約です(サンプルデータは含みません)。${stored?'プラン作成時点の内容です。':'このプランには作成時点の要約が保存されていないため、現在の記録から算出しています。'}</p><div style="font-size:13px;display:grid;gap:4px"><div>対象期間:直近8週間(${fd(b.from)} 〜 ${fd(b.to)})</div><div>実記録:${b.total}件(うち対象期間 ${b.period}件)</div><div>カテゴリ別時間(対象期間):${b.byCat.length?b.byCat.map(x=>esc(x.c)+' '+fm(x.m)).join('、'):'(なし)'}</div><div>成果の記録:${b.metrics?'指標 '+b.metrics+'件・成果の記録 '+b.outcomes+'件あり':'なし(指標が未登録です)'}</div><div>進行中の目標:${b.goals}件 ／ なりたい自分:${b.vision?'設定あり':'未設定'} ／ 過去のAIプラン:${b.prev}件</div></div></div>`}
+
+/* ---- views ---- */
+function vHome(){const R=S.records,t=TODAY(),h=new Date().getHours();
+ const cm=R.filter(r=>r.date.slice(0,7)===mk()),pm=R.filter(r=>r.date.slice(0,7)===mk(-1)),c=sum(cm),p=sum(pm),hp=pm.length>0;
+ const dw=['日','月','火','水','木','金','土'][new Date().getDay()],d=new Date();
+ const plan=S.plans.find(x=>x.weekStartDate===wk(t)),act=sum(R.filter(r=>inP(r,'week')));
+ let wc=`<p class="sub">週間目標がまだありません。</p><button class="btn p" data-a="nav" data-v="plan">今週の目標を設定する</button>`;
+ if(plan&&plan.targetMinutes>0){const pc=Math.round(act.m/plan.targetMinutes*100);wc=`<div class="big">${fm(act.m)} <span class="sub">/ ${fm(plan.targetMinutes)}</span></div><div class="bar" style="margin:10px 0"><i style="width:${Math.min(100,pc)}%"></i></div><div class="sub">達成率 ${pc}%・残り ${fm(Math.max(0,plan.targetMinutes-act.m))}</div>`}
+ const bd=catBy(cm);
+ let ins='<p class="sub">記録を続けると、あなたの投資傾向を発見できます。</p>';
+ if(R.length>=5&&hp){const dl=catBy(cm).map(x=>({c:x.c,d:x.m-sum(pm.filter(r=>r.category===x.c)).m})).sort((a,b)=>b.d-a.d)[0];if(dl&&dl.d>0)ins=`<p style="margin:0">今月は先月よりも「${esc(dl.c)}」に使う時間が ${fm(dl.d)} 増えています。</p>`}
+ if(!R.length)return`<h1>はじめましょう</h1><div class="card" style="margin-top:16px"><h2>最初の自己投資を記録しましょう</h2><p class="sub">学び・運動・体験など、自分の未来のために使った時間やお金を残すと、ここに現在地が表示されます。</p><button class="btn p" data-a="nav" data-v="rec">＋ 記録する</button></div>`+dataCard();
+ return`<div style="margin-bottom:16px"><div class="sub">${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日(${dw})</div><h1>${h<11?'おはようございます':h<18?'こんにちは':'こんばんは'}</h1><div class="sub">小さな積み重ねが、未来の自分をつくります。</div></div>${demoBanner()}
+<div class="grid g2" style="margin-bottom:14px"><div class="card"><div class="lab t">${ic('clock')}今月の投資時間</div><div class="big">${fm(c.m)}</div><div class="sub">${cmp(c.m,p.m,hp,fm)}</div></div><div class="card"><div class="lab m">${ic('yen')}今月の投資金額</div><div class="big">${yen(c.a)}</div><div class="sub">${cmp(c.a,p.a,hp,yen)}</div></div></div>
+<div class="grid d2"><div class="card"><h2>今週のチャレンジ</h2>${wc}</div><div class="card"><h2>自分についての発見</h2>${ins}</div></div>
+<div class="card"><h2>今月の内訳(時間)</h2>${hb(bd.filter(x=>x.m).map(x=>({c:x.c,i:x.i,v:x.m})),fm,Math.max(0,...bd.map(x=>x.m)))}<button class="btn s" data-a="nav" data-v="inv">詳しく見る</button></div>
+<div class="card"><h2>最近の記録</h2>${sorted(R).slice(0,5).map(rowH).join('')}</div>${dataCard()}`}
+function dataCard(){return`<div class="card"><h2>データ管理</h2><p class="sub">データはこのブラウザ内にのみ保存されます(端末間の同期はありません)。</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn s" data-a="exp">JSONを書き出す</button><button class="btn s" data-a="imp">JSONを取り込む</button><button class="btn s" data-a="csv">CSVを書き出す(記録一覧)</button>${hasDemo()?'':'<button class="btn s" data-a="demo">デモを再表示</button>'}</div>${backupCard()}</div>`}
+function vRec(){const e=V.edit&&S.records.find(r=>r.id===V.edit)||{},m=e.minutes||0;
+ return`<h1>${e.id?'記録を編集':'自己投資を記録'}</h1><form class="card" data-f="rec" style="margin-top:16px" novalidate>
+<label for="f-name">活動名(必須)</label><input id="f-name" name="name" value="${esc(e.activityName)}" placeholder="例:英語の問題演習" maxlength="80">${errS('name')}
+<label for="f-cat">カテゴリー</label><select id="f-cat" name="cat">${catOpts(e.category)}</select>
+<label>投資時間</label><div class="row2"><div><input aria-label="時間" name="h" type="number" inputmode="numeric" min="0" value="${Math.floor(m/60)}"><span class="sub">時間</span></div><div><input aria-label="分" name="mi" type="number" inputmode="numeric" min="0" max="59" value="${m%60}"><span class="sub">分</span></div></div>${errS('time')}
+<label for="f-amt">投資金額(円)</label><input id="f-amt" name="amt" type="number" inputmode="numeric" min="0" value="${e.amount||0}">${errS('amt')}
+<label for="f-goal">関連する目標(任意)</label><select id="f-goal" name="goal"><option value="">なし</option>${S.goals.map(g=>`<option value="${g.id}" ${g.id===e.goalId?'selected':''}>${esc(g.title)}</option>`).join('')}</select>
+<label for="f-pur">目的(任意)</label><input id="f-pur" name="pur" value="${esc(e.purpose)}">
+<label for="f-date">実施日</label><input id="f-date" name="date" type="date" value="${e.date||TODAY()}">${errS('date')}
+<label for="f-res">成果・メモ(任意)</label><textarea id="f-res" name="res">${esc(e.result)}</textarea>
+<div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn p" type="submit">保存する</button><button class="btn" type="button" data-a="nav" data-v="home">キャンセル</button>${e.id?'<button class="btn d" type="button" data-a="del" data-id="'+e.id+'">削除</button>':''}</div></form>`}
+function histH(){let l=S.records.filter(r=>inP(r,V.period));const q=V.q.trim().toLowerCase();
+ if(q)l=l.filter(r=>(r.activityName+r.result+r.purpose).toLowerCase().includes(q));if(V.cat)l=l.filter(r=>r.category===V.cat);
+ l=V.sort==='old'?sorted(l).reverse():V.sort==='min'?l.sort((a,b)=>b.minutes-a.minutes):V.sort==='amt'?l.sort((a,b)=>b.amount-a.amount):sorted(l);
+ return l.length?l.map(r=>rowH(r)+'<div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn s" data-a="quick" data-id="'+r.id+'">同じ内容で記録</button><button class="btn s d" data-a="hdel" data-id="'+r.id+'" aria-label="'+esc(r.activityName)+'の記録を削除">削除</button></div>').join(''):'<p class="sub">条件に合う記録がありません。</p>'}
+function vInv(){const R=S.records,all=sum(R),cm=sum(R.filter(r=>r.date.slice(0,7)===mk())),L=R.filter(r=>inP(r,V.period)),pl=sum(L),cb=catBy(L);
+ const card=(l,v,cl,i)=>`<div class="card"><div class="lab ${cl}">${ic(i)}${l}</div><div class="big" style="font-size:22px">${v}</div></div>`;
+ return`<h1>投資状況</h1>${demoBanner()}<div class="grid g2" style="margin:16px 0 14px">${card('累計時間',fm(all.m),'t','clock')}${card('累計金額',yen(all.a),'m','yen')}${card('今月の時間',fm(cm.m),'t','clock')}${card('今月の金額',yen(cm.a),'m','yen')}</div>
+<div class="chips" role="group" aria-label="期間">${Object.keys(PN).map(k=>`<button data-a="per" data-v="${k}" aria-pressed="${V.period===k}">${PN[k]}</button>`).join('')}</div>
+<div class="card"><div class="sub">${PN[V.period]}の合計</div><div class="big" style="font-size:22px">${fm(pl.m)} ／ ${yen(pl.a)}</div></div>
+${portfolioCard(L)}<div class="grid d2"><div class="card"><h2>月別の投資時間</h2>${vb(L,'minutes',fm,shT)}</div><div class="card"><h2>月別の投資金額</h2>${vb(L,'amount',yen,shY)}</div>
+<div class="card"><h2>カテゴリー別の時間</h2>${hb(cb.filter(x=>x.m).map(x=>({c:x.c,i:x.i,v:x.m})),fm,Math.max(0,...cb.map(x=>x.m)))}</div><div class="card"><h2>カテゴリー別の金額</h2>${hb(cb.filter(x=>x.a).map(x=>({c:x.c,i:x.i,v:x.a})),yen,Math.max(0,...cb.map(x=>x.a)))}</div></div>
+<div class="card"><h2>履歴</h2><div class="row2"><input id="q" type="search" aria-label="検索" placeholder="活動名・メモを検索" value="${esc(V.q)}"><select id="fc" aria-label="カテゴリー絞り込み"><option value="">すべてのカテゴリー</option>${catOpts(V.cat)}</select></div>
+<select id="so" aria-label="並び替え" style="margin:10px 0"><option value="new" ${V.sort==='new'?'selected':''}>新しい順</option><option value="old" ${V.sort==='old'?'selected':''}>古い順</option><option value="min" ${V.sort==='min'?'selected':''}>時間が長い順</option><option value="amt" ${V.sort==='amt'?'selected':''}>金額が高い順</option></select><div id="hist">${histH()}</div></div>${dataCard()}`}
+function vGoal(){
+ if(V.ge!==null){const g=S.goals.find(x=>x.id===V.ge)||{};return`<h1>${g.id?'目標を編集':'目標を追加'}</h1><form class="card" data-f="goal" style="margin-top:16px" novalidate>
+<label for="g1">目標名(必須)</label><input id="g1" name="title" value="${esc(g.title)}" maxlength="80">${errS('gt')}
+<label for="g2">詳細</label><textarea id="g2" name="desc">${esc(g.description)}</textarea>
+<label for="g3">カテゴリー</label><select id="g3" name="cat">${catOpts(g.category)}</select>
+<div class="row2"><div><label for="g4">現在の状態</label><input id="g4" name="cs" value="${esc(g.currentState)}"></div><div><label for="g5">目指す状態</label><input id="g5" name="ts" value="${esc(g.targetState)}"></div></div>
+<label for="g6">期限</label><input id="g6" type="date" name="dl" value="${g.deadline||''}">
+<div class="row2"><div><label for="g7">1週間に使える時間(時間)</label><input id="g7" type="number" min="0" step="0.5" name="wh" value="${g.weeklyAvailableMinutes?g.weeklyAvailableMinutes/60:''}"></div><div><label for="g8">1か月の予算(円)</label><input id="g8" type="number" min="0" name="mb" value="${g.monthlyBudget??''}"></div></div>
+<label>数値目標(任意:入力すると進捗率を計算します)</label><div class="row2"><input aria-label="現在値" type="number" name="cur" placeholder="現在値" value="${g.cur??''}"><input aria-label="目標値" type="number" name="tg" placeholder="目標値" value="${g.target??''}"></div><input aria-label="単位" name="unit" placeholder="単位(例:点・冊)" value="${esc(g.unit)}" style="margin-top:8px">
+<label for="g9">ステータス</label><select id="g9" name="st">${['進行中','達成','保留'].map(s=>`<option ${s===g.status?'selected':''}>${s}</option>`).join('')}</select>
+<div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn p" type="submit">保存する</button><button class="btn" type="button" data-a="gx">キャンセル</button>${g.id?'<button class="btn d" type="button" data-a="gdel" data-id="'+g.id+'">削除</button>':''}</div></form>`}
+ return`<h2 style="margin-top:22px">あなたの目標</h2><button class="btn" data-a="gnew" style="width:100%;min-height:52px;font-size:16px;margin-bottom:12px;border:2px solid var(--pri);color:var(--pri)">＋ 目標を追加する</button><div>${S.goals.length?S.goals.map(g=>{const rl=S.records.filter(r=>r.goalId===g.id),s=sum(rl),pr=g.target>0&&g.cur!=null&&g.cur!==''?Math.min(100,Math.round(g.cur/g.target*100)):null;
+ return`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><h3 style="overflow-wrap:anywhere">${esc(g.title)}</h3><span class="chip">${g.status}</span></div><div class="sub">${esc(g.category)}${g.deadline?'・期限 '+fd(g.deadline):''}${g.demo?' ・<span class="chip demo">サンプル</span>':''}</div>
+ <p class="sub" style="margin:8px 0">${esc(g.currentState)||'—'} → ${esc(g.targetState)||'—'}</p>${pr!==null?`<div class="bar"><i style="width:${pr}%"></i></div><div class="sub">進捗 ${pr}%(${g.cur}/${g.target}${esc(g.unit)})</div>`:'<div class="sub">数値目標を設定すると進捗率を表示します。それまでは状態やステータスで管理できます。</div>'}
+ <div class="sub" style="margin:8px 0">関連記録 ${rl.length}件・${fm(s.m)}・${yen(s.a)}</div><button class="btn s" data-a="gedit" data-id="${g.id}">編集</button> <button class="btn s p" data-a="grec" data-id="${g.id}">この目標で記録</button></div>`}).join(''):'<div class="card"><h2>なりたい自分を目標にしましょう</h2><p class="sub">目標を登録すると、投資記録と関連づけて振り返れます。</p></div>'}</div>`}
+function planOf(ws){return S.plans.find(p=>p.weekStartDate===ws)||{weekStartDate:ws,targetMinutes:0,targetAmount:0,plannedActivities:[],relatedGoalIds:[],reflection:''}}
+function vPlan(){const ws=V.pw==='next'?addD(wk(TODAY()),7):wk(TODAY()),ex=S.plans.find(x=>x.weekStartDate===ws),p=planOf(ws),a=sum(S.records.filter(r=>r.date>=ws&&r.date<=addD(ws,6))),av=S.goals.filter(g=>g.status==='進行中').reduce((s,g)=>s+(g.weeklyAvailableMinutes||0),0),rng=`${fd(ws)} 〜 ${fd(addD(ws,6))}`;
+ if(V.pe)return`<h1>計画を編集</h1><div class="sub">${V.pw==='next'?'次週':'今週'}(${rng})</div>
+<form class="card" data-f="plan" novalidate style="margin-top:14px"><h2 style="margin-bottom:4px">カテゴリー別の計画</h2><div class="sub" style="font-size:12px;margin-bottom:8px">使う予定のカテゴリーだけ入力してください。合計は自動で計算されます。</div>${!p.categoryTargets&&(p.targetMinutes||p.targetAmount)?`<div class="banner" style="padding:8px 12px">以前の合計目標:${fm(p.targetMinutes)}・${yen(p.targetAmount)}。カテゴリー別に入力して保存すると置き換わります。</div>`:''}
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 84px 96px;gap:6px 8px;align-items:center"><span></span><span class="sub" style="font-size:11px;text-align:center">時間</span><span class="sub" style="font-size:11px;text-align:center">金額(円)</span>${CATS.map((c,i)=>{const t=(p.categoryTargets||{})[c]||{};return`<span style="display:flex;gap:6px;align-items:center;font-size:13px;min-width:0"><i style="width:8px;height:8px;border-radius:50%;background:${COL[i]};flex:none"></i><span style="overflow-wrap:anywhere">${esc(c)}</span></span><input aria-label="${esc(c)}の時間" name="ch${i}" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0" value="${t.m?t.m/60:''}" style="min-height:40px;padding:6px 8px"><input aria-label="${esc(c)}の金額" name="ca${i}" type="number" min="0" inputmode="numeric" placeholder="0" value="${t.a||''}" style="min-height:40px;padding:6px 8px">`}).join('')}</div>
+<div id="e-pc" class="err" role="alert"></div><div id="ptot" style="display:flex;justify-content:space-between;margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--soft);font-weight:700"></div>
+<label for="p3">取り組む活動(1行に1つ)</label><textarea id="p3" name="acts" placeholder="例:英単語アプリを毎朝15分">${esc(p.plannedActivities.map(x=>x.text).join('\n'))}</textarea>
+${S.goals.length?'<label>関連する目標</label>'+S.goals.map(g=>`<label style="display:flex;gap:8px;align-items:center;font-weight:400;margin:4px 0"><input type="checkbox" style="width:20px;min-height:20px" name="g" value="${g.id}" ${p.relatedGoalIds.includes(g.id)?'checked':''}>${esc(g.title)}</label>`).join(''):''}
+<label for="p4">週間振り返り</label><textarea id="p4" name="ref">${esc(p.reflection)}</textarea>
+<button class="btn p" type="submit" style="width:100%;min-height:56px;font-size:17px;margin-top:18px">計画を保存する</button><button class="btn" type="button" data-a="pex" style="width:100%;margin-top:10px">キャンセル</button></form>`;
+ const tabs=`<h1>投資計画</h1>${demoBanner()}<div class="chips" style="margin-top:12px"><button data-a="pw" data-v="this" aria-pressed="${V.pw!=='next'}">今週</button><button data-a="pw" data-v="next" aria-pressed="${V.pw==='next'}">次週</button></div>`;
+ if(!ex)return tabs+`<div class="card"><div class="sub">${rng}</div><h2 style="margin-top:6px">まだ計画がありません</h2><p class="sub">目標時間・金額と取り組む活動を決めておくと、実績と比べて進み具合を確認できます。</p><div class="sub">この週の実績 ${fm(a.m)} ／ ${yen(a.a)}</div><button class="btn p" data-a="ped" style="width:100%;min-height:56px;font-size:17px;margin-top:14px">計画を立てる</button></div>`;
+ const pt=p.targetMinutes?Math.round(a.m/p.targetMinutes*100):null,pa=p.targetAmount?Math.round(a.a/p.targetAmount*100):null,done=p.plannedActivities.filter(x=>x.done).length,gl=S.goals.filter(g=>p.relatedGoalIds.includes(g.id));
+ const meter=(lab,cls,icn,act,tgt,pc,f)=>`<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="lab ${cls}">${ic(icn)}${lab}</span><span class="sub" style="font-size:12px">${pc!==null?'達成率 '+pc+'%':'目標未設定'}</span></div><div style="font-size:20px;font-weight:700">${f(act)} <span class="sub" style="font-size:13px;font-weight:400">/ ${tgt?f(tgt):'—'}</span></div>${pc!==null?`<div class="bar" style="margin-top:6px"><i style="width:${Math.min(100,pc)}%"></i></div>`:''}</div>`;
+ const WR=S.records.filter(r=>r.date>=ws&&r.date<=addD(ws,6)),CT=p.categoryTargets||{},rows=CATS.map((c,i)=>({c,i,t:CT[c]||{m:0,a:0},...sum(WR.filter(r=>r.category===c))})).filter(x=>x.t.m||x.t.a||x.m||x.a);
+ const catCard=`<div class="card"><h2>カテゴリー別</h2>${rows.length?rows.map(x=>{const pc=x.t.m?Math.round(x.m/x.t.m*100):null;return`<div style="padding:10px 0;border-top:1px solid var(--ln)"><div style="display:flex;gap:6px;align-items:center;font-weight:600;font-size:14px"><i style="width:8px;height:8px;border-radius:50%;background:${COL[x.i]};flex:none"></i><span style="overflow-wrap:anywhere">${esc(x.c)}</span>${!x.t.m&&!x.t.a?'<span class="chip" style="margin-left:auto">計画外</span>':''}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;font-size:13px"><div><span class="sub" style="font-size:11px">時間</span><br><b>${fm(x.m)}</b> <span class="sub">/ ${x.t.m?fm(x.t.m):'—'}</span></div><div><span class="sub" style="font-size:11px">金額</span><br><b>${yen(x.a)}</b> <span class="sub">/ ${x.t.a?yen(x.t.a):'—'}</span></div></div>${pc!==null?`<div class="bar" style="margin-top:6px;height:6px"><i style="width:${Math.min(100,pc)}%;background:${COL[x.i]}"></i></div>`:''}</div>`}).join(''):'<p class="sub" style="margin:0">カテゴリー別の計画はまだありません。「計画を編集する」から設定できます。</p>'}</div>`;
+ return tabs+`<div class="card"><div class="sub">${rng}・合計</div>${meter('投資時間','t','clock',a.m,p.targetMinutes,pt,fm)}${meter('投資金額','m','yen',a.a,p.targetAmount,pa,yen)}</div>${catCard}
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>取り組む活動</h2>${p.plannedActivities.length?`<span class="sub" style="font-size:12px">${done}/${p.plannedActivities.length} 完了</span>`:''}</div>${p.plannedActivities.length?p.plannedActivities.map((x,i)=>`<div style="display:flex;gap:8px;align-items:center;margin:6px 0"><label style="display:flex;gap:10px;align-items:center;font-weight:400;margin:0;min-height:36px;flex:1;min-width:0"><input type="checkbox" style="width:22px;min-height:22px;flex:none" data-a="tog" data-i="${i}" ${x.done?'checked':''}><span style="overflow-wrap:anywhere;${x.done?'text-decoration:line-through;color:var(--sub)':''}">${esc(x.text)}</span></label><button class="btn s p" data-a="done" data-t="${esc(x.text)}" style="flex:none">できた → 記録</button></div>`).join(''):'<p class="sub" style="margin:0">活動はまだ登録されていません。</p>'}
+${gl.length?`<div class="sub" style="margin-top:10px">関連する目標</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">${gl.map(g=>`<span class="chip">${esc(g.title)}</span>`).join('')}</div>`:''}</div>
+${p.reflection?`<div class="card"><h2>週間振り返り</h2><p style="margin:0;white-space:pre-wrap;overflow-wrap:anywhere">${esc(p.reflection)}</p></div>`:''}
+<button class="btn" data-a="ped" style="width:100%;min-height:52px;font-size:16px;margin-bottom:14px;border:2px solid var(--pri);color:var(--pri)">計画を編集する</button>
+<div class="card"><h2>目標とのギャップ</h2><p class="sub" style="margin:0">${av?`進行中の目標で確保できるとした時間は週 ${fm(av)}。この週の計画は ${fm(p.targetMinutes)}(差 ${fm(Math.abs(av-p.targetMinutes))}${p.targetMinutes<av?' 余裕あり':p.targetMinutes>av?' 超過':''})です。`:'目標に「1週間に使える時間」を設定すると、計画との差を表示します。'}</p></div>`}
+/* ---- render & events ---- */
+function render(){rebuildCats();const v={home:vHome2,rec:vRec2,inv:vInvW,goal:vGoal,plan:vPlan,pro:vPro}[V.view]();$('#app').innerHTML=`<div class="brand">${logoH()}<span class="sub" style="font-size:11px">自己投資管理</span></div>`+v+(V.view==='rec'||V.view==='home'||V.view==='plan'?'':'<button class="btn p fab" data-a="nav" data-v="rec">＋ 記録する</button>');
+ const nv=NAV.map(([k,l])=>`<button data-a="nav" data-v="${k}" ${V.view===k?'aria-current="page"':''}>${ic(k)}${l}</button>`).join('');$('.bnav').innerHTML=nv;$('.side').innerHTML='<div class="brand" style="margin:0 0 18px 6px">'+logoH()+'</div>'+nv}
+function go(v){V.view=v;if(v!=='rec'){V.edit=null;V.pre=null}V.ge=null;V.pe=false;V.me=null;render();scrollTo(0,0);if(v==='rec'&&!(V.pre&&V.pre.activityName))setTimeout(()=>$('#f-name')&&$('#f-name').focus(),30)}
+function saveRec(f,force){const g=n=>(f.get(n)||'').toString().trim(),E={};const name=g('name'),h=+g('h')||0,mi=+g('mi')||0,amt=+g('amt')||0,date=g('date');
+ if(!name)E.name='活動名を入力してください';if(h<0||mi<0||mi>59||!Number.isInteger(h)||!Number.isInteger(mi))E.time='時間は0以上の整数、分は0〜59で入力してください';if(amt<0||!Number.isInteger(amt))E.amt='金額は0以上の整数で入力してください';if(!date)E.date='日付を選択してください';
+ document.querySelectorAll('.err').forEach(e=>e.textContent='');for(const k in E){$('#e-'+k).textContent=E[k]}if(Object.keys(E).length){const dt=$('details');if(dt&&E.date)dt.open=true;const el=document.querySelector('.err:not(:empty)');el&&el.previousElementSibling&&el.previousElementSibling.focus&&el.previousElementSibling.focus();return}
+ const mins=h*60+mi;if(!mins&&!amt&&!force)return ask('時間も金額も0です。このまま自己投資として保存しますか?','保存する',()=>saveRec(f,true));
+ const snap=snapshot();const n=new Date().toISOString(),o=S.records.find(r=>r.id===V.edit),d={activityName:name,category:g('cat'),minutes:mins,amount:amt,purpose:g('pur'),goalId:g('goal'),date,result:g('res'),updatedAt:n};
+ if(o)Object.assign(o,d);else S.records.push({id:uid(),createdAt:n,...d});
+ if(save()){V.edit=null;go('home');toastUndo('保存しました',snap)}}
+const H={
+ rec:f=>saveRec(f),
+ goal:f=>{const g=n=>(f.get(n)||'').toString().trim();if(!g('title')){$('#e-gt').textContent='目標名を入力してください';return}const n=new Date().toISOString(),o=S.goals.find(x=>x.id===V.ge),
+  d={title:g('title'),description:g('desc'),category:g('cat'),currentState:g('cs'),targetState:g('ts'),deadline:g('dl'),weeklyAvailableMinutes:Math.round((+g('wh')||0)*60),monthlyBudget:+g('mb')||0,status:g('st'),unit:g('unit'),cur:g('cur')===''?null:+g('cur'),target:g('tg')===''?null:+g('tg'),updatedAt:n};
+  if(o)Object.assign(o,d);else S.goals.push({id:uid(),createdAt:n,...d});if(save()){toast('目標を保存しました');V.ge=null;render()}},
+ plan:f=>{const ws=V.pw==='next'?addD(wk(TODAY()),7):wk(TODAY()),o=planOf(ws),n=new Date().toISOString();
+  const acts=(f.get('acts')||'').split('\n').map(s=>s.trim()).filter(Boolean).map(t=>({text:t,done:!!(o.plannedActivities.find(x=>x.text===t)||{}).done}));
+  const ct={};let bad=false;CATS.forEach((c,i)=>{const h=+(f.get('ch'+i)||0),y=+(f.get('ca'+i)||0);if(!(h>=0)||!(y>=0)||!Number.isInteger(y))bad=true;const m=Math.round(h*60);if(m>0||y>0)ct[c]={m,a:y}});if(bad){$('#e-pc').textContent='時間・金額は0以上の数で入力してください(金額は整数)';return}
+  const d={weekStartDate:ws,categoryTargets:ct,targetMinutes:Object.values(ct).reduce((s,x)=>s+x.m,0),targetAmount:Object.values(ct).reduce((s,x)=>s+x.a,0),plannedActivities:acts,relatedGoalIds:f.getAll('g'),reflection:f.get('ref')||'',updatedAt:n};
+  const ex=S.plans.find(x=>x.weekStartDate===ws);if(ex)Object.assign(ex,d);else S.plans.push({id:uid(),createdAt:n,...d});if(save()){toast('計画を保存しました');V.pe=false;render();scrollTo(0,0)}}};
+const A={
+ nav:e=>go(e.dataset.v),edit:e=>{V.edit=e.dataset.id;V.view='rec';render();scrollTo(0,0)},
+ per:e=>{V.period=e.dataset.v;render()},pw:e=>{V.pw=e.dataset.v;V.pe=false;render()},ped:()=>{V.pe=true;render();scrollTo(0,0)},pex:()=>{V.pe=false;render();scrollTo(0,0)},
+ del:e=>ask('この記録を削除します。','削除する',()=>{const snap=snapshot();S.records=S.records.filter(r=>r.id!==e.dataset.id);if(save()){V.edit=null;go('home');toastUndo('削除しました',snap)}},1),
+ gnew:()=>{V.ge='';render()},gedit:e=>{V.ge=e.dataset.id;render()},gx:()=>{V.ge=null;render()},
+ gdel:e=>ask('この目標を削除します。関連づけられた記録は残り、目標との関連だけが外れます。','削除する',()=>{const id=e.dataset.id;S.goals=S.goals.filter(g=>g.id!==id);S.records.forEach(r=>{if(r.goalId===id)r.goalId=''});S.plans.forEach(p=>p.relatedGoalIds=p.relatedGoalIds.filter(x=>x!==id));if(save()){V.ge=null;toast('削除しました');render()}},1),
+ real:()=>ask('サンプルデータをすべて削除します。あなたが入力した記録は残ります。','削除して始める',()=>{S.records=S.records.filter(r=>!r.demo);S.goals=S.goals.filter(g=>!g.demo);S.metrics=(S.metrics||[]).filter(m=>!m.demo);S.outcomes=(S.outcomes||[]).filter(o=>!o.demo);S.records.forEach(r=>{if(r.goalId&&!S.goals.some(g=>g.id===r.goalId))r.goalId=''});if(save()){toast('サンプルを削除しました');render()}},1),
+ demo:()=>{const d=seed();mo();S.records.push(...d.records);S.goals.push(...d.goals);S.metrics.push(...d.metrics);S.outcomes.push(...d.outcomes);if(save()){toast('デモを追加しました');render()}},
+ tog:e=>{const p=planOf(V.pw==='next'?addD(wk(TODAY()),7):wk(TODAY())),x=S.plans.find(q=>q.weekStartDate===p.weekStartDate);if(x){x.plannedActivities[+e.dataset.i].done=e.checked;save();render()}},
+ exp:()=>{$('#modal').innerHTML=`<div class="ov"><div class="md"><h2>データを書き出す</h2><p class="sub">全文をコピーして保存してください。</p><textarea id="jx" readonly style="min-height:160px">${esc(JSON.stringify(S))}</textarea><div style="display:flex;gap:10px;margin-top:12px"><button class="btn p" data-a="cp">コピー</button><button class="btn" data-a="mno">閉じる</button></div></div></div>`},
+ cp:()=>{const t=$('#jx');t.select();try{document.execCommand('copy');toast('コピーしました')}catch(_){toast('手動でコピーしてください')}},
+ imp:()=>{$('#modal').innerHTML=`<div class="ov"><div class="md"><h2>データを取り込む</h2><p class="sub">書き出したJSONを貼り付けてください。現在のデータは置き換えられます(上書き前に控えを残します)。</p><textarea id="jx" aria-label="JSON"></textarea><div class="err" id="e-j"></div><div style="display:flex;gap:10px;margin-top:12px"><button class="btn p" data-a="doimp">取り込む</button><button class="btn" data-a="mno">閉じる</button></div></div></div>`},
+ doimp:()=>{try{const d=JSON.parse($('#jx').value);if(d.v!==1||!Array.isArray(d.records)||!Array.isArray(d.goals)||!Array.isArray(d.plans))throw 0;try{localStorage.setItem(KEY+'.bak',JSON.stringify(S))}catch(_){}S=d;if(save()){closeM();toast('取り込みました');render()}}catch(_){$('#e-j').textContent='形式が正しくありません'}},
+ mok:()=>{const c=ask.cb;closeM();c&&c()},mno:()=>closeM()};
+document.addEventListener('click',ev=>{const e=ev.target.closest('[data-a]');if(e&&A[e.dataset.a])A[e.dataset.a](e)});
+document.addEventListener('submit',ev=>{ev.preventDefault();H[ev.target.dataset.f](new FormData(ev.target))});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeM()});
+document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='q'){V.q=t.value;$('#hist').innerHTML=histH()}});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.id==='f-name')autofill(t.value);if(t.id==='f-cat'&&t.value==='__new')catModal();if(t.id==='fc'||t.id==='so'){t.id==='fc'?V.cat=t.value:V.sort=t.value;$('#hist').innerHTML=histH()}});
+const TK=KEY+'.timer',tget=()=>{try{return+localStorage.getItem(TK)||0}catch(e){return 0}},tset=v=>{try{v?localStorage.setItem(TK,v):localStorage.removeItem(TK)}catch(e){}};
+function favs(){const m={};sorted(S.records).forEach(r=>{if(!m[r.activityName])m[r.activityName]={r,n:0};m[r.activityName].n++});return Object.values(m).sort((a,b)=>b.n-a.n).slice(0,4).map(x=>x.r)}
+function vHome2(){const R=S.records,t=TODAY(),ws=wk(t),WR=R.filter(r=>inP(r,'week')),w=sum(WR),PR=R.filter(r=>r.date>=addD(ws,-7)&&r.date<ws),pv=sum(PR),h=new Date().getHours(),d=new Date(),plan=S.plans.find(x=>x.weekStartDate===ws),fv=favs(),last=sorted(R)[0],days=new Set(WR.map(r=>r.date)).size;
+ const head=`<div style="display:flex;align-items:baseline;gap:8px;margin-bottom:10px"><span style="font-size:26px;font-weight:700;letter-spacing:-.5px">${d.getMonth()+1}月${d.getDate()}日</span><span style="font-size:15px;font-weight:600;color:var(--pri)">${'日月火水木金土'[d.getDay()]}曜日</span></div>${hasDemo()?'<div class="banner" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;margin-bottom:12px"><span><b>デモ表示中</b>(サンプル)</span><button class="btn s" data-a="real" style="flex:none">実際に使う</button></div>':''}`;
+ const btn='<button class="btn p" data-a="nav" data-v="rec" style="width:100%;min-height:50px;font-size:17px;margin-bottom:10px">記録する</button>';
+ if(!R.length)return head+'<div class="card"><h2>最初の自己投資を記録しましょう</h2><p class="sub">学び・運動・体験など、自分の未来のために使った時間やお金を残すと、ここに今週の合計が表示されます。</p></div>'+btn;
+ let pb='';if(plan&&plan.targetMinutes>0){const pc=Math.round(w.m/plan.targetMinutes*100);pb=`<div style="display:flex;align-items:center;gap:8px;margin-top:8px"><div class="bar" style="flex:1"><i style="width:${Math.min(100,pc)}%"></i></div><span class="sub" style="font-size:12px;white-space:nowrap">目標${fm(plan.targetMinutes)}の${pc}%</span></div>`}
+ const fav=r=>`<button data-a="fill" data-id="${r.id}" style="display:block;width:100%;min-width:0;min-height:46px;padding:6px 12px;text-align:left;border:1px solid transparent;border-left:3px solid var(--pri);border-radius:10px;background:var(--soft);cursor:pointer"><b style="display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.activityName)}</b><span style="font-size:12px;color:var(--sub)">${fm(r.minutes)}・${yen(r.amount)}</span></button>`;
+ return head+`<div class="card" style="padding:12px 16px;margin-bottom:10px"><div class="sub" style="font-size:12px;margin-bottom:4px">今週(${fd(ws).slice(5)}〜)・${days}日記録</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><div class="lab t">${ic('clock')}投資時間</div><div class="big" style="font-size:24px">${fm(w.m)}</div></div><div><div class="lab m">${ic('yen')}投資金額</div><div class="big" style="font-size:24px">${yen(w.a)}</div></div></div><div class="sub" style="font-size:12px;margin-top:4px">${PR.length?'先週 '+fm(pv.m)+'・'+yen(pv.a):'記録を続けると先週と比べられます'}</div>${pb}</div>${btn}`+(fv.length?`<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px"><h3 style="font-size:14px">いつもの</h3><span class="sub" style="font-size:11px">タップで記録画面に入力</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">${fv.map(fav).join('')}</div>`:'')+`<div class="card" style="padding:6px 16px 0;margin:0"><div class="sub" style="font-size:11px">直近の記録</div>${rowH(last).replace('class="row"','class="row" style="padding:2px 0 8px"')}</div>`}
+function vRec2(){const e=V.edit&&S.records.find(r=>r.id===V.edit)||V.pre||{},m=e.minutes||0,more=!!(e.purpose||e.result||e.goalId),names=[...new Set(S.records.map(r=>r.activityName))];
+ return`<h1>${V.edit?'記録を編集':'記録する'}</h1><form class="card" data-f="rec" style="margin-top:16px" novalidate>
+<label for="f-name">活動名(必須)</label><input id="f-name" name="name" list="nl" autocomplete="off" value="${esc(e.activityName)}" placeholder="例:英語の問題演習" maxlength="80"><datalist id="nl">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>${errS('name')}
+<label>投資時間(必須)</label><div class="chips" style="margin-bottom:8px">${[15,30,60,120].map(x=>`<button type="button" data-a="pre" data-m="${x}">${fm(x)}</button>`).join('')}</div><div class="row2"><div><input aria-label="時間" name="h" type="number" inputmode="numeric" min="0" value="${Math.floor(m/60)}"><span class="sub">時間</span></div><div><input aria-label="分" name="mi" type="number" inputmode="numeric" min="0" max="59" value="${m%60}"><span class="sub">分</span></div></div>${errS('time')}
+<button type="button" class="btn" data-a="tmo" style="width:100%;margin-top:12px">${tget()?'タイマー計測中 — 開く':'タイマーを使う'}</button>
+<label for="f-cat">カテゴリー</label><select id="f-cat" name="cat">${catOpts(e.category)}<option value="__new">＋ カテゴリーを追加…</option></select>
+<label for="f-amt">投資金額(円)</label><input id="f-amt" name="amt" type="number" inputmode="numeric" min="0" value="${e.amount||0}">${errS('amt')}
+<details ${more?'open':''} style="margin-top:14px"><summary style="cursor:pointer;font-weight:600;min-height:44px">詳細(目標・メモ・日付)</summary>
+<label for="f-goal">関連する目標</label><select id="f-goal" name="goal"><option value="">なし</option>${S.goals.map(g=>`<option value="${g.id}" ${g.id===e.goalId?'selected':''}>${esc(g.title)}</option>`).join('')}</select>
+<label for="f-pur">目的</label><input id="f-pur" name="pur" value="${esc(e.purpose)}">
+<label for="f-date">実施日</label><input id="f-date" name="date" type="date" value="${V.edit?e.date:TODAY()}">${errS('date')}
+<label for="f-res">成果・メモ</label><textarea id="f-res" name="res">${esc(e.result)}</textarea></details>
+<div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn p" type="submit">保存する</button><button class="btn" type="button" data-a="nav" data-v="home">キャンセル</button>${V.edit?'<button class="btn d" type="button" data-a="del" data-id="'+e.id+'">削除</button>':''}</div></form>`}
+function autofill(n){if(V.edit)return;const o=sorted(S.records).find(r=>r.activityName===n);if(!o)return;const q=x=>document.querySelector('[name='+x+']');q('cat').value=o.category;if(!(+q('h').value)&&!(+q('mi').value)){q('h').value=Math.floor(o.minutes/60);q('mi').value=o.minutes%60}if(!(+q('amt').value))q('amt').value=o.amount;if(o.goalId&&!q('goal').value)q('goal').value=o.goalId}
+Object.assign(A,{
+ quick:e=>{const o=S.records.find(r=>r.id===e.dataset.id);if(!o)return;const snapQ=snapshot();const n=new Date().toISOString();S.records.push({...o,id:uid(),date:TODAY(),demo:false,createdAt:n,updatedAt:n});if(save()){render();toastUndo('記録しました:'+o.activityName,snapQ)}},
+ grec:e=>{V.pre={goalId:e.dataset.id};go('rec')},
+ pre:e=>{const m=+e.dataset.m;$('[name=h]').value=Math.floor(m/60);$('[name=mi]').value=m%60},
+ tm:()=>{const b=$('[data-a=tm]');if(!tget()){tset(Date.now());b.textContent='終了して反映'}else{const m=Math.max(1,Math.round((Date.now()-tget())/60000));tset(0);$('[name=h]').value=Math.floor(m/60);$('[name=mi]').value=m%60;b.textContent='開始';$('#tm').textContent='00:00';toast('時間を反映しました')}}});
+setInterval(()=>{const e=$('#tm'),s=tget();if(e){const x=s?Math.floor((Date.now()-s)/1000):0;e.textContent=String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')}},1000);
+function tick(){const e=$('#tm'),s=tget();if(e){const x=s?Math.floor((Date.now()-s)/1000):0;e.textContent=String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')}}
+const tl=()=>{const b=$('[data-a=tmo]');if(b)b.textContent=tget()?'タイマー計測中 — 開く':'タイマーを使う'};
+function tmView(){$('#modal').innerHTML='<div class="ov"><div class="md" role="dialog" aria-modal="true" aria-label="タイマー" style="text-align:center;padding:32px 20px"><div class="sub">計測中</div><div id="tm" style="font-size:64px;font-weight:700;letter-spacing:-1px;margin:12px 0 24px;font-variant-numeric:tabular-nums">00:00</div><div style="display:flex;flex-direction:column;gap:10px"><button class="btn p" data-a="tmend" style="min-height:56px">終了して時間に反映</button><button class="btn" data-a="mno">閉じる(計測は続きます)</button><button class="btn d" data-a="tmx">破棄</button></div></div></div>';tick();tl()}
+Object.assign(A,{
+ tmo:()=>{if(!tget())tset(Date.now());tmView()},
+ tmend:()=>{const m=Math.max(1,Math.round((Date.now()-tget())/60000));tset(0);$('[name=h]').value=Math.floor(m/60);$('[name=mi]').value=m%60;closeM();tl();toast('時間を反映しました')},
+ tmx:()=>{tset(0);closeM();tl();toast('タイマーを破棄しました')}});
+const BASE=CATS.slice(0,6);COL.push('#E8A33D','#E5646E','#3DA5D9','#7BC96F','#F28BA7');
+function rebuildCats(){CATS.length=0;CATS.push(...BASE,...(S.cats||[]),'その他')}
+function fillCat(v){const s=$('#f-cat');if(!s)return;s.innerHTML=catOpts(v)+'<option value="__new">＋ カテゴリーを追加…</option>';s.value=v}
+function catModal(){const cu=S.cats||[];$('#modal').innerHTML=`<div class="ov"><div class="md" role="dialog" aria-modal="true" aria-label="カテゴリーを追加"><h2>カテゴリーを追加</h2><label for="nc" style="margin-top:0">カテゴリー名(12文字まで・最大5つ)</label><input id="nc" maxlength="12" autocomplete="off" placeholder="例:語学"><div class="err" id="e-nc" role="alert"></div>${cu.length?'<div class="sub" style="margin-top:14px">追加済み</div>'+cu.map(n=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0"><span>${esc(n)}</span><button class="btn s d" data-a="catdel" data-n="${esc(n)}">削除</button></div>`).join('')+'<div class="sub">使用中のカテゴリーは削除できません</div>':''}<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px"><button class="btn" data-a="mno">キャンセル</button><button class="btn p" data-a="catok">追加する</button></div></div></div>`;$('#nc').focus()}
+Object.assign(A,{
+ catok:()=>{const n=$('#nc').value.trim(),E=$('#e-nc');S.cats=S.cats||[];if(!n){E.textContent='カテゴリー名を入力してください';return}if(CATS.includes(n)){E.textContent='同じ名前のカテゴリーがあります';return}if(S.cats.length>=5){E.textContent='追加できるのは5つまでです';return}S.cats.push(n);if(save()){rebuildCats();fillCat(n);closeM();toast('カテゴリーを追加しました')}else S.cats.pop()},
+ catdel:e=>{const n=e.dataset.n;if(S.records.some(r=>r.category===n)||S.goals.some(g=>g.category===n)){toast('使用中のカテゴリーは削除できません');return}S.cats=S.cats.filter(x=>x!==n);if(save()){rebuildCats();fillCat('__new');catModal();toast('削除しました')}}});
+document.addEventListener('focusin',ev=>{if(ev.target.id==='f-cat'&&ev.target.value!=='__new')V.pc=ev.target.value});
+document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='nc'){ev.preventDefault();A.catok()}});
+IC.pro='M12 3l2.6 5.9 6.4.6-4.8 4.2 1.4 6.3L12 16.8 6.4 20l1.4-6.3L3 9.5l6.4-.6z';
+function vPro(){if(V.ge!==null)return vGoal();return vPro0()+vGoal()}
+const wsOf=k=>k==='next'?addD(wk(TODAY()),7):wk(TODAY());
+function migAI(){if(!Array.isArray(S.aiPlans)){S.aiPlans=[];if(S.ai&&S.ai.text)S.aiPlans.push({id:uid(),weekStartDate:wk(S.ai.at.slice(0,10)),createdAt:S.ai.at,legacyText:S.ai.text,feedback:''})}}
+const realWeek=ws=>S.records.filter(r=>!r.demo&&r.date>=ws&&r.date<=addD(ws,6));
+const curAI=()=>S.aiPlans[S.aiPlans.length-1];
+function defWeek(){const c=curAI(),d=new Date().getDay();if(c&&c.weekStartDate>=wk(TODAY()))return 'next';return d===0||d>=5?'next':'this'}
+function planBody(pl){if(pl.legacyText)return`<div style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px">${esc(pl.legacyText)}</div>`;
+ const d=pl.data||{},ct=d.categoryTargets||[],tm=ct.reduce((s,x)=>s+x.minutes,0),ta=ct.reduce((s,x)=>s+x.amount,0),sec=t=>`<h3 style="font-size:13px;color:var(--pri);margin:16px 0 6px">${t}</h3>`;
+ return`${d.note?`<div class="banner" style="padding:8px 12px;margin:8px 0">${esc(d.note)}</div>`:''}
+${d.summary?`<p style="margin:6px 0 0;font-weight:600;overflow-wrap:anywhere">${esc(d.summary)}</p>`:''}
+${d.review?sec('前回の振り返り')+`<p class="sub" style="margin:0;overflow-wrap:anywhere">${esc(d.review)}</p>`:''}
+${d.gap?sec('現在地とのギャップ')+`<p class="sub" style="margin:0;overflow-wrap:anywhere">${esc(d.gap)}</p>`:''}
+${(d.actions||[]).length?sec('今週の優先行動')+d.actions.map((a,i)=>`<div style="padding:8px 0;border-top:${i?'1px solid var(--ln)':'0'}"><b style="overflow-wrap:anywhere">${i+1}. ${esc(a.text)}</b>${a.reason?`<div class="sub" style="font-size:13px;overflow-wrap:anywhere">理由:${esc(a.reason)}</div>`:''}${a.expected?`<div class="sub" style="font-size:13px;overflow-wrap:anywhere">期待される変化:${esc(a.expected)}</div>`:''}<div style="margin-top:6px"><button class="btn s p" data-a="done" data-t="${esc(a.text)}">できた → 記録する</button></div></div>`).join(''):''}
+${ct.length?sec('カテゴリー別の計画')+`<div style="display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 14px;font-size:13px">${ct.map(x=>{const i=CATS.indexOf(x.category);return`<span style="display:flex;gap:6px;align-items:center;min-width:0"><i style="width:8px;height:8px;border-radius:50%;background:${COL[i]||COL[6]};flex:none"></i><span style="overflow-wrap:anywhere">${esc(x.category)}</span></span><span style="text-align:right">${fm(x.minutes)}</span><span style="text-align:right">${yen(x.amount)}</span>`}).join('')}<b style="border-top:1px solid var(--ln);padding-top:4px">合計</b><b style="text-align:right;border-top:1px solid var(--ln);padding-top:4px">${fm(tm)}</b><b style="text-align:right;border-top:1px solid var(--ln);padding-top:4px">${yen(ta)}</b></div>`:''}
+${(d.schedule||[]).length?sec('曜日別スケジュール案')+d.schedule.map(s=>`<div style="display:flex;gap:10px;font-size:13px;padding:3px 0"><b style="flex:none;width:1.5em;color:var(--pri)">${esc(s.day)}</b><span style="overflow-wrap:anywhere">${esc(s.items)}</span></div>`).join(''):''}
+${(d.metrics||[]).length?sec('次に記録するとよいこと')+d.metrics.map(m=>`<div class="sub" style="font-size:13px;overflow-wrap:anywhere">・${esc(m)}</div>`).join(''):''}`}
+function vPro0(){migAI();const c=curAI(),vis=(S.vision||'').trim(),editV=V.ve||!vis,aw=V.aw||defWeek(),busy=V.aiBusy;
+ const stage=!vis?1:!c?2:c.feedback?4:3,steps=['なりたい自分','AIプラン','実行・記録','振り返り'];
+ const stepH=`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0">${steps.map((t,i)=>`<div style="text-align:center;font-size:11px;font-weight:600;color:${i+1===stage?'var(--pri)':'var(--sub)'}"><div style="height:4px;border-radius:4px;margin-bottom:6px;background:${i+1<=stage?'var(--pri)':'var(--ln)'}"></div>${i+1}. ${t}</div>`).join('')}</div>`;
+ const weekChips=`<div class="sub" style="font-size:12px;margin:12px 0 6px">プランを作る週</div><div class="chips" style="margin-bottom:8px"><button data-a="aw" data-v="this" aria-pressed="${aw==='this'}">今週(${fd(wsOf('this')).slice(5)}〜)</button><button data-a="aw" data-v="next" aria-pressed="${aw==='next'}">次週(${fd(wsOf('next')).slice(5)}〜)</button></div>`;
+ const status=`<div id="aist" class="sub" role="status" style="margin-top:8px;font-size:13px">${esc(V.aiMsg||'')}</div>`;
+ const visCard=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0">なりたい自分</h2>${!editV?'<button class="btn s" data-a="vedit">書き換える</button>':''}</div>${editV?`<p class="sub" style="font-size:13px;margin:6px 0 8px">どんな自分になりたいか、今どんな状況かを自由に書いてください。AIがこれをもとにプランを作ります。</p><textarea id="vis" style="min-height:120px" placeholder="例:半年後に英語で仕事の打ち合わせができるようになりたい。平日は朝30分と通勤時間しか使えない。">${esc(S.vision||'')}</textarea><div id="e-vis" class="err" role="alert"></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn p" data-a="vsave">保存する</button>${vis?'<button class="btn" data-a="vcancel">キャンセル</button>':''}</div>`:`<p style="margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere">${esc(vis)}</p>`}</div>`;
+ let planCard='';
+ if(vis&&!c)planCard=`<div class="card"><h2>最初のプランを作る</h2><p class="sub" style="font-size:13px;margin:0">なりたい自分と、これまでの自己投資の記録をもとに、AIが1週間のプランを作ります。</p>${weekChips}<button class="btn p" data-a="aigen" data-m="first" ${busy?'disabled':''} style="width:100%;min-height:54px;font-size:17px">${busy?'作成中…':'AIプランを作る'}</button>${status}</div>`;
+ if(c){const imp=S.plans.find(p=>p.weekStartDate===c.weekStartDate&&p.fromAI===c.id);
+  planCard=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h2 style="margin:0">AIプラン</h2><span class="sub" style="font-size:12px">${fd(c.weekStartDate)}〜${fd(addD(c.weekStartDate,6)).slice(5)}</span></div>${planBody(c)}
+${c.data?`<button class="btn ${imp?'':'p'}" data-a="aiimp" style="width:100%;min-height:50px;margin-top:16px">${imp?'投資計画に取り込み済み(もう一度取り込む)':'このプランを投資計画に取り込む'}</button><div class="sub" style="font-size:12px;margin-top:6px">取り込むと、PLAN画面でカテゴリー別の目標と活動のチェックができます。</div>`:''}</div>`;
+  const W=realWeek(c.weekStartDate),ws=sum(W),cb=catBy(W),started=c.weekStartDate<=TODAY();
+  planCard+=`<div class="card"><h2>振り返りを送る</h2>${started?`<div class="sub" style="font-size:13px">この週の実績:<b style="color:var(--tx)">${fm(ws.m)}・${yen(ws.a)}</b>${cb.length?'(':''}${cb.map(x=>esc(x.c)+' '+fm(x.m)).join('、')}${cb.length?')':''}</div>`:'<div class="sub" style="font-size:13px">この週はまだ始まっていません。実行してから振り返りを送りましょう。</div>'}
+<label for="fb">うまくいったこと・いかなかったこと</label><textarea id="fb" style="min-height:100px" placeholder="例:朝の英単語は続いたが、問題演習は時間が取れなかった。週末にまとめてやる方が合っている。">${esc(c.feedbackDraft||c.feedback||'')}</textarea><div id="e-fb" class="err" role="alert"></div>${weekChips}<button class="btn p" data-a="aigen" data-m="next" ${busy?'disabled':''} style="width:100%;min-height:54px;font-size:16px">${busy?'作成中…':'振り返りを送って次のプランを作る'}</button>${status}</div>`}
+ const hist=S.aiPlans.slice(0,-1).reverse();
+ const basisCard=c?aiBasisCard(c):'';
+ const histCard=hist.length?`<div class="card"><h2>これまでのプラン</h2>${hist.map(p=>{const s2=sum(realWeek(p.weekStartDate));return`<details style="border-top:1px solid var(--ln);padding:8px 0"><summary style="cursor:pointer;min-height:36px;font-weight:600;font-size:14px">${fd(p.weekStartDate)}の週 <span class="sub" style="font-weight:400;font-size:12px">実績 ${fm(s2.m)}・${yen(s2.a)}</span></summary>${planBody(p)}${p.feedback?`<h3 style="font-size:13px;color:var(--pri);margin:16px 0 6px">あなたの振り返り</h3><p class="sub" style="margin:0;white-space:pre-wrap;overflow-wrap:anywhere">${esc(p.feedback)}</p>`:''}</details>`}).join('')}</div>`:'';
+ return`<div style="display:flex;gap:8px;align-items:center"><h1>PREMIUM</h1><span class="chip">ベータ</span></div>${demoBanner()}${stepH}${visCard}${planCard}${basisCard}${histCard}
+<div class="sub" style="font-size:12px;margin:-4px 0 14px">ベータ版:決済は未実装で、現在は課金されません(料金は未定)。AIの提案は参考情報です。プラン作成時に、なりたい自分・目標・記録の要約・過去のプランと振り返りがAIに送信されます(サンプルデータは送りません)。</div>`}
+function aiPrompt(mode,ws){const R=sorted(S.records.filter(r=>!r.demo)),from=addD(TODAY(),-56),rc=R.filter(r=>r.date>=from),weeks=Math.max(1,Math.min(8,Math.ceil((pd(TODAY())-pd(R.length?R[R.length-1].date:TODAY()))/864e5/7)||1));
+ const line=r=>`${r.date} ${r.activityName}(${r.category}) ${r.minutes}分 ${r.amount}円${r.result?' メモ:'+r.result.slice(0,60):''}`;
+ const gs=S.goals.filter(g=>!g.demo&&g.status==='進行中').map(g=>`・${g.title}(現在:${g.currentState||'-'} → 目標:${g.targetState||'-'}、期限:${g.deadline||'-'}、週に使える時間:${g.weeklyAvailableMinutes?g.weeklyAvailableMinutes+'分':'-'}、月予算:${g.monthlyBudget?g.monthlyBudget+'円':'-'})`).join('\n')||'(なし)';
+ const prev=S.aiPlans.filter(p=>p.data||p.legacyText).slice(-3).map(p=>{const W=realWeek(p.weekStartDate),cb=catBy(W);return`■${p.weekStartDate}の週のプラン\n${p.data?'方針:'+(p.data.summary||'')+'\n計画:'+(p.data.categoryTargets||[]).map(x=>`${x.category} ${x.minutes}分 ${x.amount}円`).join('、')+'\n行動:'+(p.data.actions||[]).map(a=>a.text).join(' / '):p.legacyText.slice(0,400)}\n実績:${cb.map(x=>`${x.c} ${x.m}分 ${x.a}円`).join('、')||'記録なし'}\n本人の振り返り:${p.feedback||'(なし)'}`}).join('\n\n');
+ return`あなたは自己投資のコーチです。以下のデータだけを根拠に、${ws}(月曜)から始まる1週間の自己投資プランを日本語で作り、指定のJSONだけを返してください。
+【なりたい自分(本人が書いた文章)】
+${S.vision}
+【進行中の目標】
+${gs}
+【自己投資の記録】実記録${R.length}件
+直近8週間のカテゴリー別合計:${catBy(rc).map(x=>`${x.c} ${x.m}分 ${x.a}円`).join('、')||'(なし)'}
+直近の記録(新しい順):
+${R.slice(0,40).map(line).join('\n')||'(なし)'}
+【成果の記録(本人が記録した指標)】
+${(S.metrics||[]).filter(m=>!m.demo).map(m=>`・${m.name}(${m.unit||'単位なし'}、${m.dir==='down'?'減ると良い':'増えると良い'}):`+outsOf(m.id).slice(-10).map(o=>`${o.date} ${o.value}`).join('、')).join('\n')||'(なし)'}
+【これまでのAIプランと結果】
+${prev||'(初回のプラン)'}
+${mode==='next'?'今回は、直前のプランに対する本人の振り返りが送られています。振り返りと実績を必ず踏まえ、うまくいかなかった点は量・時間帯・方法を調整し、うまくいった点は続けてください。':''}
+【ルール】
+・categoryTargetsのcategoryは必ず次のどれかと完全一致させる:${CATS.join(' / ')}
+・時間は現実的な量にする。週に使える時間が分かる場合はその合計を超えない。予算が分かる場合は月予算÷4程度を目安にする。お金を使わない活動はamountを0にする
+・記録から読み取れない傾向を事実のように書かない。記録を根拠にする場合は具体的な日付や活動名を挙げる
+・実記録が5件未満なら、noteに「記録が少ないため、なりたい自分に基づく一般的な案です」と書く。それ以外はnoteを空文字にする
+・reviewは前回プランがある場合のみ、実績と振り返りから何を変えたかを2文以内で書く(初回は空文字)
+・actionsは最大3つ。scheduleは月〜日の7件、itemsは短く(何もしない日は「休み」)。全体に簡潔に
+【出力するJSONの形】
+{"note":"","summary":"今週の方針を1〜2文","review":"","gap":"なりたい自分と現在地のギャップを2文以内","actions":[{"text":"行動","reason":"提案理由","expected":"期待される変化"}],"categoryTargets":[{"category":"知識・思考","minutes":120,"amount":0}],"schedule":[{"day":"月","items":"朝 英単語15分"}],"metrics":["次に記録するとよいこと"]}`}
+function cleanAI(d){const S2=v=>typeof v==='string'?v.slice(0,600):'',N=v=>Math.max(0,Math.round(+v||0)),m={};
+ (Array.isArray(d.categoryTargets)?d.categoryTargets:[]).forEach(x=>{const c=CATS.includes(x&&x.category)?x.category:'その他';m[c]=m[c]||{category:c,minutes:0,amount:0};m[c].minutes+=N(x.minutes);m[c].amount+=N(x.amount)});
+ return{note:S2(d.note),summary:S2(d.summary),review:S2(d.review),gap:S2(d.gap),actions:(Array.isArray(d.actions)?d.actions:[]).slice(0,3).filter(a=>a&&a.text).map(a=>({text:S2(a.text),reason:S2(a.reason),expected:S2(a.expected)})),categoryTargets:CATS.filter(c=>m[c]&&(m[c].minutes||m[c].amount)).map(c=>m[c]),schedule:(Array.isArray(d.schedule)?d.schedule:[]).slice(0,7).filter(s=>s&&s.day).map(s=>({day:S2(s.day).slice(0,2),items:S2(s.items)})),metrics:(Array.isArray(d.metrics)?d.metrics:[]).slice(0,4).map(S2).filter(Boolean)}}
+function importAI(c){const n=new Date().toISOString(),ct={};c.data.categoryTargets.forEach(x=>ct[x.category]={m:x.minutes,a:x.amount});
+ const d={weekStartDate:c.weekStartDate,categoryTargets:ct,targetMinutes:c.data.categoryTargets.reduce((s,x)=>s+x.minutes,0),targetAmount:c.data.categoryTargets.reduce((s,x)=>s+x.amount,0),plannedActivities:c.data.actions.map(a=>({text:a.text,done:false})),fromAI:c.id,updatedAt:n};
+ const ex=S.plans.find(p=>p.weekStartDate===c.weekStartDate);if(ex)Object.assign(ex,d);else S.plans.push({id:uid(),createdAt:n,relatedGoalIds:[],reflection:'',...d});
+ if(save()){toast('投資計画に取り込みました');V.pw=c.weekStartDate===wk(TODAY())?'this':'next';go('plan')}}
+let aiT;
+Object.assign(A,{
+ vedit:()=>{V.ve=true;render()},vcancel:()=>{V.ve=false;render()},
+ vsave:()=>{const t=$('#vis').value.trim();if(!t){$('#e-vis').textContent='なりたい自分を書いてください';return}S.vision=t;if(save()){V.ve=false;toast('保存しました');render()}},
+ aw:e=>{const fb=$('#fb');if(fb&&curAI())curAI().feedbackDraft=fb.value;V.aw=e.dataset.v;render()},
+ aiimp:()=>{const c=curAI();if(!c||!c.data)return;const ex=S.plans.find(p=>p.weekStartDate===c.weekStartDate);if(ex&&ex.fromAI!==c.id&&(ex.targetMinutes||ex.targetAmount||ex.plannedActivities.length))ask(`${fd(c.weekStartDate)}の週にはすでに投資計画があります。カテゴリー別の目標と活動をAIプランで置き換えますか?(振り返りは残ります)`,'置き換える',()=>importAI(c));else importAI(c)},
+ aigen:async e=>{if(V.aiBusy)return;migAI();const mode=e.dataset.m,c=curAI();
+  if(mode==='next'){const fb=$('#fb').value.trim();if(!fb){$('#e-fb').textContent='振り返りを書いてください(短くて大丈夫です)';$('#fb').focus();return}c.feedback=fb;c.feedbackAt=new Date().toISOString();save()}
+  const ws=wsOf(V.aw||defWeek());V.aiBusy=true;V.aiMsg='プランを作成中…';render();const t0=Date.now();clearInterval(aiT);aiT=setInterval(()=>{const s=$('#aist');if(s)s.textContent=`プランを作成中… ${Math.floor((Date.now()-t0)/1000)}秒(30秒ほどかかることがあります)`},500);
+  try{let sm=null;try{sm=window.claude&&window.claude.use?await window.claude.use('sample'):null}catch(_){sm=null}
+   let raw=null;
+   if(sm&&sm.json){raw=await sm.json(aiPrompt(mode,ws),{cache:false,modelTier:'complex'})}
+   else if(window.claude&&window.claude.complete){const txt=await window.claude.complete(aiPrompt(mode,ws));try{raw=JSON.parse(txt)}catch(_){const a=String(txt).indexOf('{'),b=String(txt).lastIndexOf('}');if(a>=0&&b>a)raw=JSON.parse(String(txt).slice(a,b+1));else throw{code:'empty'}}}
+   if(!raw){V.aiMsg='この環境ではAI機能を利用できません(claude.ai上の公開ページで利用できます)。';return}
+   const data=cleanAI(raw||{});
+   if(!data.summary&&!data.categoryTargets.length&&!data.actions.length)throw{code:'empty'};
+   S.aiPlans.push({id:uid(),weekStartDate:ws,createdAt:new Date().toISOString(),data,feedback:'',basis:aiBasis()});V.aw=null;if(save()){V.aiMsg='';toast('新しいプランができました');scrollTo(0,0)}}
+  catch(err){V.aiMsg=err&&err.code==='not_granted'?'AI機能の利用が許可されませんでした。':err&&err.code==='rate_limited'?'混み合っています。少し時間をおいてお試しください。':'プランの作成に失敗しました。もう一度お試しください。'}
+  finally{clearInterval(aiT);V.aiBusy=false;if(V.view==='pro')render()}}});
+Object.assign(A,{fill:e=>{const o=S.records.find(r=>r.id===e.dataset.id);if(!o)return;V.pre={activityName:o.activityName,category:o.category,minutes:o.minutes,amount:o.amount,goalId:o.goalId,purpose:o.purpose};V.edit=null;go('rec');toast('内容を入力しました。確認して保存してください')}});A.quick=A.fill;
+Object.assign(A,{hdel:e=>{const r=S.records.find(x=>x.id===e.dataset.id);if(!r)return;ask(`「${r.activityName}」(${fd(r.date)}・${fm(r.minutes)}・${yen(r.amount)})の記録を削除します。`,'削除する',()=>{const snap=snapshot();S.records=S.records.filter(x=>x.id!==r.id);if(save()){render();toastUndo('削除しました',snap)}},1)}});
+function ptot(){const f=$('form[data-f=plan]'),o=$('#ptot');if(!f||!o)return;let m=0,y=0;CATS.forEach((_,i)=>{m+=Math.round((+f.elements['ch'+i].value||0)*60);y+=+f.elements['ca'+i].value||0});o.innerHTML=`<span>合計</span><span>${fm(m)}・${yen(y)}</span>`}
+document.addEventListener('input',ev=>{if(ev.target.closest&&ev.target.closest('form[data-f=plan]'))ptot()});
+new MutationObserver(()=>ptot()).observe(document.getElementById('app'),{childList:true});
+const mo=()=>{if(!Array.isArray(S.metrics))S.metrics=[];if(!Array.isArray(S.outcomes))S.outcomes=[]};
+const OUTC='#8B7CF0';
+const relRecs=m=>{const l=m.link||'';return S.records.filter(r=>l.startsWith('c:')?r.category===l.slice(2):l.startsWith('g:')?r.goalId===l.slice(2):true)};
+const linkName=m=>{const l=m.link||'';if(l.startsWith('c:'))return'カテゴリー「'+l.slice(2)+'」';if(l.startsWith('g:')){const g=S.goals.find(x=>x.id===l.slice(2));return g?'目標「'+g.title+'」':'(削除された目標)'}return'すべての投資'};
+const outsOf=id=>S.outcomes.filter(o=>o.metricId===id).sort((a,b)=>a.date.localeCompare(b.date)||a.createdAt.localeCompare(b.createdAt));
+const nf=v=>(Math.round(v*100)/100).toLocaleString('ja-JP'),nf1=v=>(Math.round(v*10)/10).toLocaleString('ja-JP');
+function vInvW(){mo();const seg=`<div class="chips" role="tablist" style="margin:12px 0 4px"><button data-a="it" data-v="inv" aria-pressed="${V.it!=='ret'}">投資(時間・お金)</button><button data-a="it" data-v="ret" aria-pressed="${V.it==='ret'}">リターン(成果)</button></div>`;
+ return`<h1>投資状況</h1>`+seg+(V.it==='ret'?demoBanner()+vRet():vInv().replace('<h1>投資状況</h1>',''))}
+function retChart(m){const O=outsOf(m.id);if(!O.length)return'';const cur=wk(TODAY());let st=addD(wk(O[0].date),-28);const lim=addD(cur,-7*25);if(st<lim)st=lim;
+ const W=[];for(let d=st;d<=cur;d=addD(d,7))W.push(d);const n=W.length,R=relRecs(m),bars=W.map(w=>sum(R.filter(r=>r.date>=w&&r.date<=addD(w,6))).m),bm=Math.max(...bars,1);
+ const X0=34,X1=330,cw=(X1-X0)/n,xd=ds=>X0+((pd(ds)-pd(st))/864e5/7)*cw,P=O.filter(o=>o.date>=st),vs=P.map(o=>o.value);let lo=Math.min(...vs),hi=Math.max(...vs);if(lo===hi){lo-=1;hi+=1}const pad=(hi-lo)*.15;lo-=pad;hi+=pad;
+ const yv=v=>12+(1-(v-lo)/(hi-lo))*96,pts=P.map(o=>[xd(o.date)+cw*0.07,yv(o.value)]);
+ const lab=[0,Math.floor((n-1)/2),n-1].filter((v,i,a)=>a.indexOf(v)===i);
+ return`<svg viewBox="0 0 340 210" style="width:100%;height:auto;display:block;margin-top:8px" role="img" aria-label="${esc(m.name)}の推移と関連する投資時間">
+<text x="${X0}" y="8" font-size="9" fill="${OUTC}" font-weight="700">成果(${esc(m.unit||'値')})</text>
+<line x1="${X0}" x2="${X1}" y1="108" y2="108" stroke="var(--ln)"/>
+<text x="${X0-4}" y="${yv(hi-pad)+3}" font-size="8" fill="var(--sub)" text-anchor="end">${nf(hi-pad)}</text><text x="${X0-4}" y="${yv(lo+pad)+3}" font-size="8" fill="var(--sub)" text-anchor="end">${nf(lo+pad)}</text>
+${pts.length>1?`<polyline fill="none" stroke="${OUTC}" stroke-width="2" stroke-linejoin="round" points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}"/>`:''}
+${pts.map((p,i)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5" fill="var(--card)" stroke="${OUTC}" stroke-width="2"><title>${fd(P[i].date)}:${nf(P[i].value)}${esc(m.unit||'')}</title></circle>`).join('')}
+<text x="${X0}" y="128" font-size="9" fill="var(--pri)" font-weight="700">関連する投資時間(週)</text>
+${bars.map((v,i)=>{const h=v/bm*52;return`<rect x="${(X0+i*cw+cw*.15).toFixed(1)}" y="${(186-h).toFixed(1)}" width="${(cw*.7).toFixed(1)}" height="${Math.max(h,v?1.5:0).toFixed(1)}" rx="2" fill="var(--pri)" opacity=".85"><title>${fd(W[i])}の週:${fm(v)}</title></rect>`}).join('')}
+<line x1="${X0}" x2="${X1}" y1="186" y2="186" stroke="var(--ln)"/><text x="${X0-4}" y="${186-52+3}" font-size="8" fill="var(--sub)" text-anchor="end">${shT(bm)}</text>
+${lab.map(i=>`<text x="${(X0+i*cw+cw/2).toFixed(1)}" y="200" font-size="8" fill="var(--sub)" text-anchor="middle">${+W[i].slice(5,7)}/${+W[i].slice(8)}</text>`).join('')}
+</svg><div class="sub" style="font-size:11px">点は成果の記録、棒は${esc(linkName(m))}に使った週ごとの時間です(単位が違うため、別々の軸で表示しています)。</div>`}
+function retInsight(m){const O=outsOf(m.id);if(O.length<2)return`<p class="sub" style="margin:0;font-size:13px">成果を2回以上記録すると、変化と、その間の投資量を比べられます。</p>`;
+ const a=O[0],b=O[O.length-1],d=b.value-a.value,good=m.dir==='down'?d<0:d>0,inv=sum(relRecs(m).filter(r=>r.date>a.date&&r.date<=b.date)),u=esc(m.unit||'');
+ return`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><div class="sub" style="font-size:11px">${fd(a.date)} → ${fd(b.date)}</div><div style="font-size:20px;font-weight:700;color:${d===0?'var(--tx)':good?'var(--ok)':'var(--bad)'}">${d>0?'+':''}${nf(d)}${u}</div><div class="sub" style="font-size:12px">${nf(a.value)} → ${nf(b.value)}${u}${d!==0?(good?'・改善':'・後退'):''}</div></div><div><div class="sub" style="font-size:11px">同じ期間の関連投資</div><div style="font-size:20px;font-weight:700">${fm(inv.m)}</div><div class="sub" style="font-size:12px">${yen(inv.a)}</div></div></div>
+${inv.m>=300&&d!==0?`<div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:13px">投資10時間あたり <b>${d>0?'+':''}${nf1(d/(inv.m/600))}${u}</b>${inv.a>=3000?`・1万円あたり <b>${d>0?'+':''}${nf1(d/(inv.a/10000))}${u}</b>`:''}<div class="sub" style="font-size:11px;margin-top:2px">変化量を投資量で割った単純計算です。因果関係を示すものではありません。</div></div>`:''}`}
+function metricForm(){const m=S.metrics.find(x=>x.id===V.me)||{},lk=m.link||'';
+ return`<h2 style="margin-top:14px">${m.id?'指標を編集':'成果の指標を追加'}</h2><form class="card" data-f="metric" novalidate>
+<label for="m1" style="margin-top:0">指標名(必須)</label><input id="m1" name="name" maxlength="30" value="${esc(m.name)}" placeholder="例:TOEICスコア、体重、読んだ本の冊数">${errS('mn')}
+<div class="row2"><div><label for="m2">単位</label><input id="m2" name="unit" maxlength="8" value="${esc(m.unit)}" placeholder="点・kg・冊"></div><div><label for="m3">良い方向</label><select id="m3" name="dir"><option value="up" ${m.dir!=='down'?'selected':''}>増えると良い</option><option value="down" ${m.dir==='down'?'selected':''}>減ると良い</option></select></div></div>
+<label for="m4">比べる投資</label><select id="m4" name="link"><option value="">すべての投資</option><optgroup label="カテゴリー">${CATS.map(c=>`<option value="c:${esc(c)}" ${lk==='c:'+c?'selected':''}>${esc(c)}</option>`).join('')}</optgroup>${S.goals.length?`<optgroup label="目標">${S.goals.map(g=>`<option value="g:${g.id}" ${lk==='g:'+g.id?'selected':''}>${esc(g.title)}</option>`).join('')}</optgroup>`:''}</select>
+<div class="sub" style="font-size:12px;margin-top:4px">この成果に関係する投資を選ぶと、投資量と成果の推移を並べて見られます。</div>
+<div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn p" type="submit">保存する</button><button class="btn" type="button" data-a="mx">キャンセル</button>${m.id?'<button class="btn d" type="button" data-a="mdel">指標を削除</button>':''}</div></form>`}
+function vRet(){mo();if(V.me!==undefined&&V.me!==null)return metricForm();
+ if(!S.metrics.length)return`<div class="card" style="margin-top:10px"><h2>投資のリターンを記録しましょう</h2><p class="sub" style="font-size:13px">TOEICのスコア、体重、読んだ本の冊数など、自己投資で変えたい成果を「指標」として登録します。成果を記録すると、使った時間・お金と成果の変化を並べて振り返れます。</p><button class="btn p" data-a="mnew" style="width:100%;min-height:52px">＋ 指標を追加する</button></div>`;
+ const sel=S.metrics.find(x=>x.id===V.ms)||S.metrics[0],O=outsOf(sel.id),last=O[O.length-1];
+ return`<div class="chips" style="margin-top:10px">${S.metrics.map(x=>`<button data-a="ms" data-id="${x.id}" aria-pressed="${x.id===sel.id}">${esc(x.name)}</button>`).join('')}<button data-a="mnew" style="border-style:dashed">＋ 指標</button></div>
+<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div style="min-width:0"><h2 style="margin:0;overflow-wrap:anywhere">${esc(sel.name)}${sel.demo?' <span class="chip demo">サンプル</span>':''}</h2><div class="sub" style="font-size:12px">${sel.dir==='down'?'減ると良い':'増えると良い'}・比べる投資:${esc(linkName(sel))}</div></div><button class="btn s" data-a="medit" data-id="${sel.id}" style="flex:none">編集</button></div>
+<div style="margin-top:12px"><div class="sub" style="font-size:11px">最新${last?'('+fd(last.date)+')':''}</div><div class="big" style="color:${OUTC}">${last?nf(last.value):'—'}<span style="font-size:15px;margin-left:4px">${esc(sel.unit||'')}</span></div></div>
+${retChart(sel)}</div>
+<div class="card"><h2>変化と投資量</h2>${retInsight(sel)}</div>
+<form class="card" data-f="out" novalidate><h2>成果を記録</h2><div class="row2"><div><label for="o1" style="margin-top:0">値${sel.unit?'('+esc(sel.unit)+')':''}</label><input id="o1" name="val" type="number" inputmode="decimal" step="any"></div><div><label for="o2" style="margin-top:0">日付</label><input id="o2" name="date" type="date" value="${TODAY()}"></div></div>${errS('ov')}
+<label for="o3">メモ(任意)</label><input id="o3" name="note" maxlength="80" placeholder="例:公式模試"><button class="btn p" type="submit" style="width:100%;min-height:50px;margin-top:14px">記録する</button></form>
+${O.length?`<div class="card"><h2>記録した成果</h2>${O.slice().reverse().slice(0,20).map(o=>`<div class="row" style="cursor:default"><div><b>${nf(o.value)}${esc(sel.unit||'')}</b><span class="sub" style="font-size:12px"> ${fd(o.date)}${o.note?'・'+esc(o.note):''}</span></div><button class="btn s d" data-a="odel" data-id="${o.id}" aria-label="${fd(o.date)}の成果を削除">削除</button></div>`).join('')}</div>`:''}`}
+Object.assign(H,{
+ metric:f=>{const g=n=>(f.get(n)||'').toString().trim();if(!g('name')){$('#e-mn').textContent='指標名を入力してください';return}const n=new Date().toISOString(),o=S.metrics.find(x=>x.id===V.me),d={name:g('name'),unit:g('unit'),dir:g('dir')==='down'?'down':'up',link:g('link'),updatedAt:n};
+  if(o)Object.assign(o,d);else{const id=uid();S.metrics.push({id,createdAt:n,...d});V.ms=id}if(save()){V.me=null;toast('指標を保存しました');render()}},
+ out:f=>{const v=f.get('val'),dt=f.get('date');if(v===''||v===null||!isFinite(+v)){$('#e-ov').textContent='値を数字で入力してください';return}if(!dt){$('#e-ov').textContent='日付を選択してください';return}
+  const sel=S.metrics.find(x=>x.id===V.ms)||S.metrics[0];S.outcomes.push({id:uid(),metricId:sel.id,value:+v,date:dt,note:(f.get('note')||'').toString().trim(),createdAt:new Date().toISOString()});if(save()){toast('成果を記録しました');render()}}});
+Object.assign(A,{
+ it:e=>{V.it=e.dataset.v;V.me=null;render()},ms:e=>{V.ms=e.dataset.id;render()},
+ mnew:()=>{V.me='';render();scrollTo(0,0)},medit:e=>{V.me=e.dataset.id;render();scrollTo(0,0)},mx:()=>{V.me=null;render()},
+ mdel:()=>{const m=S.metrics.find(x=>x.id===V.me);if(!m)return;ask(`指標「${m.name}」と、記録した成果${outsOf(m.id).length}件を削除します。元に戻せません。`,'削除する',()=>{S.metrics=S.metrics.filter(x=>x.id!==m.id);S.outcomes=S.outcomes.filter(o=>o.metricId!==m.id);V.me=null;V.ms=null;if(save()){toast('削除しました');render()}},1)},
+ odel:e=>{const o=S.outcomes.find(x=>x.id===e.dataset.id);if(!o)return;ask(`${fd(o.date)}の成果(${nf(o.value)})を削除します。`,'削除する',()=>{S.outcomes=S.outcomes.filter(x=>x.id!==o.id);if(save()){toast('削除しました');render()}},1)}});
+
+Object.assign(A,{
+ undo:()=>{if(!undoSnap)return;try{S=JSON.parse(undoSnap)}catch(e){toast('元に戻せませんでした');return}undoSnap=null;hideUndo();mo();V.edit=null;if(save()){render();toast('元に戻しました')}},
+ done:e=>{const t=(e.dataset.t||'').trim();if(!t)return;V.pre={activityName:t};V.edit=null;go('rec');toast('内容を入力しました。確認して保存してください')},
+ csv:()=>{if(!S.records.length){toast('記録がありません');return}dlFile('mevest-records-'+TODAY()+'.csv',recordsCSV(),'text/csv;charset=utf-8');toast('CSVを書き出しました('+S.records.length+'件)')},
+ bmake:async()=>{bk.err='';bk.msg='';bk.pw=($('#b-pw')||{}).value||'';try{if(!(window.crypto&&crypto.subtle))throw{u:'この環境では暗号化を使えません。対応ブラウザで開いてください。'};if(bk.pw.length<6)throw{u:'パスワードは6文字以上で入力してください。'};bk.out=await enc({v:1,app:'MEVEST',at:new Date().toISOString(),data:S},bk.pw);bk.msg='バックアップを作りました。コピーするか、ファイルに保存してください。'}catch(e){bk.err=(e&&e.u)||'バックアップを作れませんでした。もう一度お試しください。'}render()},
+ bcopy:async()=>{bk.err='';bk.msg='';try{await navigator.clipboard.writeText(bk.out);bk.msg='コピーしました。'}catch(e){const t=$('#b-out');if(t){t.select();try{document.execCommand('copy');bk.msg='コピーしました。'}catch(_){bk.err='コピーできませんでした。文字列を長押し/右クリックでコピーしてください。'}}}render()},
+ bfile:()=>{if(!bk.out)return;dlFile('mevest-backup-'+TODAY()+'.txt',bk.out);bk.err='';bk.msg='ファイルに保存しました。';render()},
+ brestore:async()=>{bk.err='';bk.msg='';bk.in=($('#b-in')||{}).value||'';bk.pw2=($('#b-pw2')||{}).value||'';if(!bk.in.trim()){bk.err='バックアップの文字列を貼り付けてください。';render();return}if(!bk.pw2){bk.err='パスワードを入力してください。';render();return}let d;try{d=await dec(bk.in,bk.pw2)}catch(e){bk.err='パスワードが違うか、バックアップの文字列が正しくありません。';render();return}const nd=d&&d.data?d.data:(d&&Array.isArray(d.records)?d:null);if(!nd||!Array.isArray(nd.records)||!Array.isArray(nd.goals)||!Array.isArray(nd.plans)){bk.err='バックアップの内容を読み取れませんでした(MEVESTのデータではない可能性があります)。';render();return}ask(`現在のデータは、バックアップの内容(記録${nd.records.length}件)に置き換えられます。復元しますか?`,'復元する',()=>{try{localStorage.setItem(KEY+'.bak',JSON.stringify(S))}catch(_){}S=nd;mo();if(save()){bk.in='';bk.pw2='';bk.out='';bk.err='';bk.msg='復元しました。記録'+nd.records.length+'件を読み込みました。';V.edit=null;V.ge=null;render();toast('復元しました')}},1)}
+});
+document.addEventListener('change',ev=>{if(ev.target.id==='b-file-in'){const f=ev.target.files&&ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{bk.in=String(r.result||'');bk.err='';bk.msg='ファイルを読み込みました。パスワードを入力して「復元する」を押してください。';render()};r.onerror=()=>{bk.err='ファイルを読み込めませんでした。';render()};r.readAsText(f)}});
+
+setInterval(tick,1000);
+render();
+</script></body></html>
+
+</body></html>
